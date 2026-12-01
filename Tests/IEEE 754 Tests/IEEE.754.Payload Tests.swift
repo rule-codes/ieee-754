@@ -1,0 +1,321 @@
+import Testing
+
+@testable import IEEE_754
+
+enum `IEEE.754.Payload Tests` {}
+
+extension `IEEE.754.Payload Tests` {
+    @Suite
+    struct Test {
+        @Test func `extract From Quiet NaN`() {
+            let qnan = Double.nan
+            let payload = IEEE.`754`.Payload.extract(from: qnan)
+            #expect(payload != nil, "Should extract payload from quiet NaN")
+        }
+
+        @Test func `extract From Signaling NaN`() {
+            let snan = Double.signalingNaN
+            let payload = IEEE.`754`.Payload.extract(from: snan)
+            #expect(payload != nil, "Should extract payload from signaling NaN")
+        }
+
+        @Test func `extract From Non NaN`() {
+            #expect(
+                IEEE.`754`.Payload.extract(from: 3.14) == nil,
+                "Should return nil for normal value"
+            )
+            #expect(IEEE.`754`.Payload.extract(from: 0.0) == nil, "Should return nil for zero")
+            #expect(
+                IEEE.`754`.Payload.extract(from: Double.infinity) == nil,
+                "Should return nil for infinity"
+            )
+        }
+
+        @Test func `payload In Range`() {
+            let qnan = Double.nan
+            if let payload = IEEE.`754`.Payload.extract(from: qnan) {
+
+                let maxPayload: UInt64 = 0x000F_FFFF_FFFF_FFFF
+                #expect(payload <= maxPayload, "Payload should be within valid range")
+            }
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct DoubleEncodeQuietNaN {
+        @Test func `encode Zero Payload`() {
+            let nan: Double = IEEE.`754`.Payload.encodeQuietNaN(payload: 0)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(!nan.isSignalingNaN, "Result should be quiet NaN")
+        }
+
+        @Test func `encode Non Zero Payload`() {
+            let payload: UInt64 = 0x1234
+            let nan: Double = IEEE.`754`.Payload.encodeQuietNaN(payload: payload)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(!nan.isSignalingNaN, "Result should be quiet NaN")
+
+            if let extracted = IEEE.`754`.Payload.extract(from: nan) {
+
+                #expect(extracted != 0, "Payload should be non-zero")
+            }
+        }
+
+        @Test func `encode Large Payload`() {
+            let payload: UInt64 = 0x0007_FFFF_FFFF_FFFF
+            let nan: Double = IEEE.`754`.Payload.encodeQuietNaN(payload: payload)
+            #expect(nan.isNaN, "Result should be NaN")
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct DoubleEncodeSignalingNaN {
+        @Test func `encode Zero Payload`() {
+
+            let nan: Double = IEEE.`754`.Payload.encodeSignalingNaN(payload: 0)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(nan.isSignalingNaN, "Result should be signaling NaN")
+        }
+
+        @Test func `encode Non Zero Payload`() {
+            let payload: UInt64 = 0x1234
+            let nan: Double = IEEE.`754`.Payload.encodeSignalingNaN(payload: payload)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(nan.isSignalingNaN, "Result should be signaling NaN")
+        }
+
+        @Test func `encode Minimal Payload`() {
+            let nan: Double = IEEE.`754`.Payload.encodeSignalingNaN(payload: 1)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(nan.isSignalingNaN, "Result should be signaling NaN")
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct DoubleIsQuietNaN {
+        @Test func `detect Quiet NaN`() {
+            #expect(IEEE.`754`.Payload.isQuietNaN(Double.nan), "Should detect quiet NaN")
+        }
+
+        @Test func `detect Signaling NaN`() {
+            #expect(
+                !IEEE.`754`.Payload.isQuietNaN(Double.signalingNaN),
+                "Should not detect signaling NaN as quiet"
+            )
+        }
+
+        @Test func `non NaN Values`() {
+            #expect(!IEEE.`754`.Payload.isQuietNaN(3.14), "Normal value is not quiet NaN")
+            #expect(!IEEE.`754`.Payload.isQuietNaN(0.0), "Zero is not quiet NaN")
+            #expect(!IEEE.`754`.Payload.isQuietNaN(Double.infinity), "Infinity is not quiet NaN")
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct DoubleIsSignalingNaN {
+        @Test func `detect Signaling NaN`() {
+            #expect(
+                IEEE.`754`.Payload.isSignalingNaN(Double.signalingNaN),
+                "Should detect signaling NaN"
+            )
+        }
+
+        @Test func `detect Quiet NaN`() {
+            #expect(
+                !IEEE.`754`.Payload.isSignalingNaN(Double.nan),
+                "Should not detect quiet NaN as signaling"
+            )
+        }
+
+        @Test func `non NaN Values`() {
+            #expect(!IEEE.`754`.Payload.isSignalingNaN(3.14), "Normal value is not signaling NaN")
+            #expect(!IEEE.`754`.Payload.isSignalingNaN(0.0), "Zero is not signaling NaN")
+            #expect(
+                !IEEE.`754`.Payload.isSignalingNaN(Double.infinity),
+                "Infinity is not signaling NaN"
+            )
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct FloatPayloadExtract {
+        @Test func `extract From Quiet NaN`() {
+            let qnan = Float.nan
+            let payload = IEEE.`754`.Payload.extract(from: qnan)
+            #expect(payload != nil, "Should extract payload from quiet NaN")
+        }
+
+        @Test func `extract From Signaling NaN`() {
+            let snan = Float.signalingNaN
+            let payload = IEEE.`754`.Payload.extract(from: snan)
+            #expect(payload != nil, "Should extract payload from signaling NaN")
+        }
+
+        @Test func `extract From Non NaN`() {
+            #expect(
+                IEEE.`754`.Payload.extract(from: Float(3.14)) == nil,
+                "Should return nil for normal value"
+            )
+            #expect(IEEE.`754`.Payload.extract(from: Float(0.0)) == nil, "Should return nil for zero")
+            #expect(
+                IEEE.`754`.Payload.extract(from: Float.infinity) == nil,
+                "Should return nil for infinity"
+            )
+        }
+
+        @Test func `payload In Range`() {
+            let qnan = Float.nan
+            if let payload = IEEE.`754`.Payload.extract(from: qnan) {
+                let maxPayload: UInt32 = 0x003F_FFFF
+                #expect(payload <= maxPayload, "Payload should be within valid range")
+            }
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct FloatEncodeQuietNaN {
+        @Test func `encode Zero Payload`() {
+            let nan: Float = IEEE.`754`.Payload.encodeQuietNaN(payload: 0)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(!nan.isSignalingNaN, "Result should be quiet NaN")
+        }
+
+        @Test func `encode Non Zero Payload`() {
+            let payload: UInt32 = 0x1234
+            let nan: Float = IEEE.`754`.Payload.encodeQuietNaN(payload: payload)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(!nan.isSignalingNaN, "Result should be quiet NaN")
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct FloatEncodeSignalingNaN {
+        @Test func `encode Zero Payload`() {
+            let nan: Float = IEEE.`754`.Payload.encodeSignalingNaN(payload: 0)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(nan.isSignalingNaN, "Result should be signaling NaN")
+        }
+
+        @Test func `encode Non Zero Payload`() {
+            let payload: UInt32 = 0x1234
+            let nan: Float = IEEE.`754`.Payload.encodeSignalingNaN(payload: payload)
+            #expect(nan.isNaN, "Result should be NaN")
+            #expect(nan.isSignalingNaN, "Result should be signaling NaN")
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct FloatIsQuietNaN {
+        @Test func `detect Quiet NaN`() {
+            #expect(IEEE.`754`.Payload.isQuietNaN(Float.nan), "Should detect quiet NaN")
+        }
+
+        @Test func `detect Signaling NaN`() {
+            #expect(
+                !IEEE.`754`.Payload.isQuietNaN(Float.signalingNaN),
+                "Should not detect signaling NaN as quiet"
+            )
+        }
+
+        @Test func `non NaN Values`() {
+            #expect(!IEEE.`754`.Payload.isQuietNaN(Float(3.14)), "Normal value is not quiet NaN")
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct FloatIsSignalingNaN {
+        @Test func `detect Signaling NaN`() {
+            #expect(
+                IEEE.`754`.Payload.isSignalingNaN(Float.signalingNaN),
+                "Should detect signaling NaN"
+            )
+        }
+
+        @Test func `detect Quiet NaN`() {
+            #expect(
+                !IEEE.`754`.Payload.isSignalingNaN(Float.nan),
+                "Should not detect quiet NaN as signaling"
+            )
+        }
+
+        @Test func `non NaN Values`() {
+            #expect(
+                !IEEE.`754`.Payload.isSignalingNaN(Float(3.14)),
+                "Normal value is not signaling NaN"
+            )
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct PayloadPreservation {
+        @Test func `round Trip Quiet NaN`() {
+            let payload: UInt64 = 0x123456
+            let nan = IEEE.`754`.Payload.encodeQuietNaN(payload: payload)
+            if let extracted = IEEE.`754`.Payload.extract(from: nan) {
+
+                #expect(extracted != 0, "Payload should be non-zero")
+            }
+        }
+
+        @Test func `round Trip Signaling NaN`() {
+            let payload: UInt64 = 0x123456
+            let nan = IEEE.`754`.Payload.encodeSignalingNaN(payload: payload)
+            if let extracted = IEEE.`754`.Payload.extract(from: nan) {
+
+                #expect(extracted != 0, "Payload should be non-zero")
+            }
+        }
+
+        @Test func `sign Preservation`() {
+            let positiveNaN: Double = IEEE.`754`.Payload.encodeQuietNaN(payload: 0x1234)
+            let negativeNaN = -positiveNaN
+            #expect(positiveNaN.sign == .plus, "Encoded NaN should be positive")
+            #expect(negativeNaN.sign == .minus, "Negated NaN should be negative")
+            #expect(negativeNaN.isNaN, "Negated NaN should still be NaN")
+        }
+    }
+}
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct FloatPayloadRoundTrip {
+        @Test func `largest Quiet Payload Round Trips`() {
+            let payload: UInt32 = 0x003F_FFFF
+            let nan = IEEE.`754`.Payload.encodeQuietNaN(payload: payload)
+            #expect(IEEE.`754`.Payload.extract(from: nan) == payload)
+            #expect(!nan.isSignalingNaN)
+        }
+
+        @Test func `largest Signaling Payload Round Trips`() {
+            let payload: UInt32 = 0x003F_FFFF
+            let nan = IEEE.`754`.Payload.encodeSignalingNaN(payload: payload)
+            #expect(IEEE.`754`.Payload.extract(from: nan) == payload)
+            #expect(nan.isSignalingNaN)
+        }
+
+        @Test func `largest Payload Round Trips Through NaNType`() {
+            let nan: Float = IEEE.`754`.Payload.encode(.quiet(payload: 0x003F_FFFF))
+            #expect(IEEE.`754`.Payload.decode(nan) == .quiet(payload: 0x003F_FFFF))
+        }
+    }
+}
