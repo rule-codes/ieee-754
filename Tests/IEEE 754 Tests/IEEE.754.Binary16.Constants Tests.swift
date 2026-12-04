@@ -89,7 +89,6 @@ extension `IEEE.754.Binary16 Tests`.Test {
 #if canImport(FloatingPointTypes) && compiler(>=5.9)
     extension `IEEE.754.Binary16 Tests`.Test {
         @Suite(
-            "IEEE_754.Binary16 Constants - Value Tests",
             .enabled(
                 if: {
                     if #available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *) {

@@ -1,5 +1,5 @@
 public import Dependency
-public import Synchronization
+import Synchronization
 
 extension IEEE.`754` {
 
@@ -8,43 +8,6 @@ extension IEEE.`754` {
 
 extension IEEE.`754`.Exceptions {
 
-    public enum Flag: Sendable, Equatable, CaseIterable {
-
-        case invalid
-
-        case divisionByZero
-
-        case overflow
-
-        case underflow
-
-        case inexact
-    }
-}
-
-extension IEEE.`754`.Exceptions.Flag: CustomStringConvertible {
-    public var description: String {
-        switch self {
-        case .invalid: return "invalid"
-        case .divisionByZero: return "divisionByZero"
-        case .overflow: return "overflow"
-        case .underflow: return "underflow"
-        case .inexact: return "inexact"
-        }
-    }
-}
-
-extension IEEE.`754`.Exceptions {
-
-    @usableFromInline
-    final class ExceptionState: @unchecked Sendable {
-        @usableFromInline
-        let state: Mutex<Flags> = Mutex(Flags())
-
-        @usableFromInline
-        init() {}
-    }
-
     @usableFromInline
     static var state: ExceptionState {
         Dependency.Scope.current[ExceptionState.self]
@@ -52,15 +15,6 @@ extension IEEE.`754`.Exceptions {
 }
 
 extension IEEE.`754`.Exceptions.ExceptionState {
-    @usableFromInline
-    struct Flags {
-        var invalid: Bool = false
-        var divisionByZero: Bool = false
-        var overflow: Bool = false
-        var underflow: Bool = false
-        var inexact: Bool = false
-    }
-
     @usableFromInline
     static let _global = IEEE.`754`.Exceptions.ExceptionState()
 }

@@ -67,7 +67,7 @@ extension IEEE.`754`.Conversions {
     }
 
     @inlinable
-    public static func intToDouble(_ value: Int) -> Double {
+    public static func intToDouble(_ value: some BinaryInteger) -> Double {
         Double(value)
     }
 
@@ -92,7 +92,7 @@ extension IEEE.`754`.Conversions {
     }
 
     @inlinable
-    public static func intToFloat(_ value: Int) -> Float {
+    public static func intToFloat(_ value: some BinaryInteger) -> Float {
         Float(value)
     }
 }
