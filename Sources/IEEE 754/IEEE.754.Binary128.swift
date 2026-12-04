@@ -27,8 +27,3 @@ extension IEEE.`754`.Binary128 {
 
     public static let decimalPrecision: Int = 34
 }
-
-extension IEEE.`754`.Binary128 {
-
-    public enum SpecialValuesDocumentation {}
-}

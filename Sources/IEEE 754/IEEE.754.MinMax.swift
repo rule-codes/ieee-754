@@ -5,15 +5,6 @@ extension IEEE.`754` {
 
 extension IEEE.`754`.MinMax {
 
-    public enum Operation: Sendable, Equatable {
-
-        case standard(Mode)
-
-        case number(Mode)
-
-        case magnitude(Mode, preferNumber: Bool)
-    }
-
     @inlinable
     public static func apply(_ x: Double, _ y: Double, operation: Operation) -> Double {
         switch operation {
@@ -70,16 +61,6 @@ extension IEEE.`754`.MinMax {
         case .magnitude(.maximum, preferNumber: true):
             return maximumMagnitudeNumber(x, y)
         }
-    }
-}
-
-extension IEEE.`754`.MinMax.Operation {
-
-    public enum Mode: Sendable, Equatable {
-
-        case minimum
-
-        case maximum
     }
 }
 

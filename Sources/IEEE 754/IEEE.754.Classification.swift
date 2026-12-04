@@ -111,15 +111,6 @@ extension IEEE.`754`.Classification {
 
 extension IEEE.`754`.Classification {
 
-    public enum NumberClass: Sendable, Equatable {
-
-        case nan(NaN)
-
-        case positive(Finite)
-
-        case negative(Finite)
-    }
-
     @inlinable
     public static func numberClass(_ value: Double) -> NumberClass {
         if value.isNaN {
@@ -160,26 +151,5 @@ extension IEEE.`754`.Classification {
             }
 
         return value.sign == .minus ? .negative(kind) : .positive(kind)
-    }
-}
-
-extension IEEE.`754`.Classification.NumberClass {
-
-    public enum NaN: Sendable, Equatable {
-
-        case signaling
-
-        case quiet
-    }
-
-    public enum Finite: Sendable, Equatable {
-
-        case infinity
-
-        case normal
-
-        case subnormal
-
-        case zero
     }
 }
