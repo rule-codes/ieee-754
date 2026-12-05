@@ -5,15 +5,6 @@ extension IEEE.`754` {
 
 extension IEEE.`754`.Rounding {
 
-    public enum Direction: Sendable, Equatable {
-
-        case towardInfinity(Sign)
-
-        case towardZero
-
-        case toNearest(TieBreaking)
-    }
-
     @inlinable
     public static func apply(_ value: Double, direction: Direction) -> Double {
         switch direction {
@@ -52,23 +43,6 @@ extension IEEE.`754`.Rounding {
         case .toNearest(.awayFromZero):
             return value.rounded(.toNearestOrAwayFromZero)
         }
-    }
-}
-
-extension IEEE.`754`.Rounding.Direction {
-
-    public enum Sign: Sendable, Equatable {
-
-        case positive
-
-        case negative
-    }
-
-    public enum TieBreaking: Sendable, Equatable {
-
-        case toEven
-
-        case awayFromZero
     }
 }
 

@@ -5,11 +5,6 @@ extension IEEE.`754` {
 
 extension IEEE.`754`.NextOperations {
 
-    public enum Direction: Sendable, Equatable {
-
-        case toward(Target)
-    }
-
     @inlinable
     public static func next(_ value: Double, direction: Direction) -> Double {
         switch direction {
@@ -68,37 +63,6 @@ extension IEEE.`754`.NextOperations {
         }
 
         return value < target ? value.nextUp : value.nextDown
-    }
-}
-
-extension IEEE.`754`.NextOperations.Direction {
-
-    public enum Target: Sendable, Equatable {
-
-        case positiveInfinity
-
-        case negativeInfinity
-
-        case value(Double)
-    }
-}
-
-extension IEEE.`754`.NextOperations.Direction.Target {
-
-    public static func == (lhs: Self, rhs: Self) -> Bool {
-        switch (lhs, rhs) {
-        case (.positiveInfinity, .positiveInfinity):
-            return true
-
-        case (.negativeInfinity, .negativeInfinity):
-            return true
-
-        case (.value(let l), .value(let r)):
-            return l.bitPattern == r.bitPattern
-
-        default:
-            return false
-        }
     }
 }
 

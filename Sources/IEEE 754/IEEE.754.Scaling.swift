@@ -6,13 +6,13 @@ extension IEEE.`754` {
 extension IEEE.`754`.Scaling {
 
     @inlinable
-    public static func scaleB(_ value: Double, _ n: Int) -> Double {
+    public static func scaleB(_ value: Double, _ n: some BinaryInteger) -> Double {
 
         if value.isNaN || value.isInfinite || value.isZero {
             return value
         }
 
-        return Double(sign: .plus, exponent: n, significand: value)
+        return Double(sign: .plus, exponent: Int(clamping: n), significand: value)
     }
 
     @inlinable
@@ -54,12 +54,12 @@ extension IEEE.`754`.Scaling {
 extension IEEE.`754`.Scaling {
 
     @inlinable
-    public static func scaleB(_ value: Float, _ n: Int) -> Float {
+    public static func scaleB(_ value: Float, _ n: some BinaryInteger) -> Float {
         if value.isNaN || value.isInfinite || value.isZero {
             return value
         }
 
-        return Float(sign: .plus, exponent: n, significand: value)
+        return Float(sign: .plus, exponent: Int(clamping: n), significand: value)
     }
 
     @inlinable
