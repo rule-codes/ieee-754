@@ -137,7 +137,7 @@ extension `Double Tests`.Test {
             for expValue in exponents {
 
                 let biasedExp = expValue - 1023
-                let value = Double(biasedExp).power(2)
+                let value = Double(biasedExp) * Double(biasedExp)
 
                 let bytes = value.bytes()
                 let restored = Double(bytes: bytes)
@@ -183,7 +183,7 @@ extension `Float Tests`.Test {
 
             for expValue in exponents {
                 let biasedExp = expValue - 127
-                let value = Float(biasedExp).power(2)
+                let value = Float(biasedExp) * Float(biasedExp)
 
                 let bytes = value.bytes()
                 let restored = Float(bytes: bytes)

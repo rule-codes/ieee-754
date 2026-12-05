@@ -165,7 +165,7 @@ extension `IEEE.754.Scaling Tests`.Test {
             let value = 12.34
             let sig = IEEE.`754`.Scaling.significand(value)
             let exp = IEEE.`754`.Scaling.exponent(value)
-            let reconstructed = sig * 2.0.power(Int(exp))
+            let reconstructed = sig * Double(sign: .plus, exponent: Int(exp), significand: 1)
             #expect(reconstructed == value, "value should equal significand × 2^exponent")
         }
 
@@ -288,7 +288,7 @@ extension `IEEE.754.Scaling Tests`.Test {
             let value: Float = 12.34
             let sig = IEEE.`754`.Scaling.significand(value)
             let exp = IEEE.`754`.Scaling.exponent(value)
-            let reconstructed = sig * Float(2.0).power(Int(exp))
+            let reconstructed = sig * Float(sign: .plus, exponent: Int(exp), significand: 1)
             #expect(reconstructed == value, "value should equal significand × 2^exponent")
         }
     }
