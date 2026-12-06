@@ -83,7 +83,7 @@ extension `Performance Tests` {
         func `alternating endianness 100 times`() {
             let original: Double = 1.41421356237309504880
 
-            (0..<100).forEach { i in
+            for i in (0..<100) {
                 let endianness: Binary.Endianness = i % 2 == 0 ? .little : .big
                 let bytes = original.bytes(endianness: endianness)
                 _ = Double(bytes: bytes, endianness: endianness)
@@ -145,7 +145,7 @@ extension `Performance Tests` {
         func `alternating endianness 100 times`() {
             let original: Float = 2.71828
 
-            (0..<100).forEach { i in
+            for i in (0..<100) {
                 let endianness: Binary.Endianness = i % 2 == 0 ? .little : .big
                 let bytes = original.bytes(endianness: endianness)
                 _ = Float(bytes: bytes, endianness: endianness)
@@ -248,8 +248,8 @@ extension `Performance Tests` {
     struct `Bit Patterns - Performance` {
         @Test
         func `all 256 byte values in each Double position`() {
-            (0..<8).forEach { position in
-                (UInt8.min...UInt8.max).forEach { byteValue in
+            for position in (0..<8) {
+                for byteValue in (UInt8.min...UInt8.max) {
                     var bytes: [UInt8] = [0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]
                     bytes[position] = byteValue
                     _ = Double(bytes: bytes)
@@ -259,8 +259,8 @@ extension `Performance Tests` {
 
         @Test
         func `all 256 byte values in each Float position`() {
-            (0..<4).forEach { position in
-                (UInt8.min...UInt8.max).forEach { byteValue in
+            for position in (0..<4) {
+                for byteValue in (UInt8.min...UInt8.max) {
                     var bytes: [UInt8] = [0x00, 0x00, 0x00, 0x00]
                     bytes[position] = byteValue
                     _ = Float(bytes: bytes)

@@ -212,7 +212,7 @@ extension `IEEE.754.Comparison Tests`.Test {
             let values: [Double] = [
                 -Double.infinity, -100.0, -1.0, -0.0, 0.0, 1.0, 100.0, Double.infinity,
             ]
-            zip(values, values.dropFirst()).forEach { lower, upper in
+            for (lower, upper) in zip(values, values.dropFirst()) {
                 #expect(
                     IEEE.`754`.Comparison.totalOrder(lower, upper),
                     "\(lower) should be ordered before \(upper)"
@@ -376,7 +376,7 @@ extension `IEEE.754.Comparison Tests`.Test {
                 Float(100.0),
                 Float.infinity,
             ]
-            zip(values, values.dropFirst()).forEach { lower, upper in
+            for (lower, upper) in zip(values, values.dropFirst()) {
                 #expect(
                     IEEE.`754`.Comparison.totalOrder(lower, upper),
                     "\(lower) should be ordered before \(upper)"

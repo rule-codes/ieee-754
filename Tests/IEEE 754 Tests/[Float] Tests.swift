@@ -263,7 +263,7 @@ extension `Performance Tests` {
         @Test
         func `deserialize 1000 Floats from bytes`() {
             var bytes: [UInt8] = []
-            (0..<1_000).forEach { i in
+            for i in (0..<1_000) {
                 bytes += Float(i).bytes()
             }
 
@@ -299,7 +299,7 @@ extension `Performance Tests` {
         @Test
         func `deserialize 100 Floats repeatedly`() {
             var bytes: [UInt8] = []
-            (0..<100).forEach { i in
+            for i in (0..<100) {
                 bytes += Float(i).bytes()
             }
 
@@ -312,7 +312,7 @@ extension `Performance Tests` {
         func `alternating endianness 1000 values`() {
             let value: Float = 3.14159
 
-            (0..<1_000).forEach { i in
+            for i in (0..<1_000) {
                 let endianness: Binary.Endianness = i % 2 == 0 ? .little : .big
                 let bytes = value.bytes(endianness: endianness)
                 _ = [Float](bytes: [bytes].flatMap { $0 }, endianness: endianness)
