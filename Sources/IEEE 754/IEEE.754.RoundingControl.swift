@@ -3,7 +3,6 @@
 
     extension IEEE.`754` {
 
-        @frozen
         public enum RoundingControl {}
     }
 
