@@ -44,7 +44,11 @@ extension IEEE.`754`.Binary32 {
         endianness: Binary.Endianness = .little
     ) -> [UInt8] {
         let bitPattern = value.bitPattern
-        return [Byte](bitPattern, endianness: endianness).map { $0.bitPattern }
+        let count = MemoryLayout<UInt32>.size
+        return (0..<count).map { index in
+            let shift = (endianness == .little ? index : count - 1 - index) * 8
+            return UInt8(truncatingIfNeeded: bitPattern >> shift)
+        }
     }
 
     @inlinable

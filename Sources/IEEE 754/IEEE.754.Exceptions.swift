@@ -10,7 +10,7 @@ extension IEEE.`754`.Exceptions {
 
     @usableFromInline
     static var state: ExceptionState {
-        Dependency.Scope.current[ExceptionState.self]
+        Dependency.Scope[ExceptionState.self]
     }
 }
 
