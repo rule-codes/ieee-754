@@ -16,7 +16,7 @@ extension IEEE.`754`.Scaling {
     }
 
     @inlinable
-    public static func logB(_ value: Double) -> Int {
+    public static func logB(_ value: Double) -> Double.Exponent {
         if value.isNaN {
             return Int.max
         }
@@ -63,7 +63,7 @@ extension IEEE.`754`.Scaling {
     }
 
     @inlinable
-    public static func logB(_ value: Float) -> Int {
+    public static func logB(_ value: Float) -> Float.Exponent {
         if value.isNaN {
             return Int.max
         }

@@ -46,24 +46,30 @@ extension IEEE.`754`.Conversions {
 extension IEEE.`754`.Conversions {
 
     @inlinable
-    public static func doubleToInt(_ value: Double) -> Int? {
+    public static func doubleToInt<Integer: Swift.FixedWidthInteger>(
+        _ value: Double,
+        as type: Integer.Type = Int.self
+    ) -> Integer? {
 
         if value.isNaN || value.isInfinite {
             return nil
         }
 
         let rounded = value.rounded(.toNearestOrEven)
-        return Int(exactly: rounded)
+        return Integer(exactly: rounded)
     }
 
     @inlinable
-    public static func doubleToIntTruncating(_ value: Double) -> Int? {
+    public static func doubleToIntTruncating<Integer: Swift.FixedWidthInteger>(
+        _ value: Double,
+        as type: Integer.Type = Int.self
+    ) -> Integer? {
         if value.isNaN || value.isInfinite {
             return nil
         }
 
         let truncated = value.rounded(.towardZero)
-        return Int(exactly: truncated)
+        return Integer(exactly: truncated)
     }
 
     @inlinable
@@ -72,23 +78,29 @@ extension IEEE.`754`.Conversions {
     }
 
     @inlinable
-    public static func floatToInt(_ value: Float) -> Int? {
+    public static func floatToInt<Integer: Swift.FixedWidthInteger>(
+        _ value: Float,
+        as type: Integer.Type = Int.self
+    ) -> Integer? {
         if value.isNaN || value.isInfinite {
             return nil
         }
 
         let rounded = value.rounded(.toNearestOrEven)
-        return Int(exactly: rounded)
+        return Integer(exactly: rounded)
     }
 
     @inlinable
-    public static func floatToIntTruncating(_ value: Float) -> Int? {
+    public static func floatToIntTruncating<Integer: Swift.FixedWidthInteger>(
+        _ value: Float,
+        as type: Integer.Type = Int.self
+    ) -> Integer? {
         if value.isNaN || value.isInfinite {
             return nil
         }
 
         let truncated = value.rounded(.towardZero)
-        return Int(exactly: truncated)
+        return Integer(exactly: truncated)
     }
 
     @inlinable

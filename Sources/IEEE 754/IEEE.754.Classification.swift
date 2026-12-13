@@ -51,7 +51,7 @@ extension IEEE.`754`.Classification {
     }
 
     @inlinable
-    public static func radix(_ value: Double) -> Int {
+    public static func radix(_ value: Double) -> Cardinal {
         2
     }
 }
@@ -104,7 +104,7 @@ extension IEEE.`754`.Classification {
     }
 
     @inlinable
-    public static func radix(_ value: Float) -> Int {
+    public static func radix(_ value: Float) -> Cardinal {
         2
     }
 }
