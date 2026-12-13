@@ -33,52 +33,22 @@ extension IEEE.`754`.Exceptions.ExceptionState: Dependency.Key {
 extension IEEE.`754`.Exceptions.ExceptionState {
     @usableFromInline
     func set(_ flag: IEEE.`754`.Exceptions.Flag) {
-        state.withLock { flags in
-            switch flag {
-            case .invalid: flags.invalid = true
-            case .divisionByZero: flags.divisionByZero = true
-            case .overflow: flags.overflow = true
-            case .underflow: flags.underflow = true
-            case .inexact: flags.inexact = true
-            }
-        }
+        state.bitwiseOr(flag.bit, ordering: .relaxed)
     }
 
     @usableFromInline
     func clear(_ flag: IEEE.`754`.Exceptions.Flag) {
-        state.withLock { flags in
-            switch flag {
-            case .invalid: flags.invalid = false
-            case .divisionByZero: flags.divisionByZero = false
-            case .overflow: flags.overflow = false
-            case .underflow: flags.underflow = false
-            case .inexact: flags.inexact = false
-            }
-        }
+        state.bitwiseAnd(~flag.bit, ordering: .relaxed)
     }
 
     @usableFromInline
     func get(_ flag: IEEE.`754`.Exceptions.Flag) -> Bool {
-        state.withLock { flags in
-            switch flag {
-            case .invalid: return flags.invalid
-            case .divisionByZero: return flags.divisionByZero
-            case .overflow: return flags.overflow
-            case .underflow: return flags.underflow
-            case .inexact: return flags.inexact
-            }
-        }
+        state.load(ordering: .relaxed) & flag.bit != 0
     }
 
     @usableFromInline
     func clearAll() {
-        state.withLock { flags in
-            flags.invalid = false
-            flags.divisionByZero = false
-            flags.overflow = false
-            flags.underflow = false
-            flags.inexact = false
-        }
+        state.store(0, ordering: .relaxed)
     }
 }
 
