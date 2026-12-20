@@ -320,7 +320,7 @@ extension `Performance Tests` {
 extension `Double Tests`.Test {
     @Suite
     struct ConcurrentAccess {
-        @Test func `concurrent serialization of same value`() async {
+        @Test(.timeLimit(.minutes(1))) func `concurrent serialization of same value`() async {
             let value: Double = 3.141592653589793
             let expectedBytes = value.bytes()
 
@@ -342,7 +342,7 @@ extension `Double Tests`.Test {
             }
         }
 
-        @Test func `concurrent deserialization of same bytes`() async {
+        @Test(.timeLimit(.minutes(1))) func `concurrent deserialization of same bytes`() async {
             let bytes: [UInt8] = [0x18, 0x2D, 0x44, 0x54, 0xFB, 0x21, 0x09, 0x40]
             let expectedValue = Double(bytes: bytes)
 
