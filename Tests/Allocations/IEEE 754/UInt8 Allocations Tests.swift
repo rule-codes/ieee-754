@@ -9,14 +9,14 @@
 
         @Test
         func `bytes of a Double are one array`() {
-            Self.record("[UInt8].init(_:endianness:)", expected: 1) {
+            Self.record("[UInt8].init(_: Double, endianness: Binary.Endianness)", expected: 1) {
                 Benchmark.consume([UInt8](Self.double, endianness: .big))
             }
         }
 
         @Test
         func `bytes of a Float are one array`() {
-            Self.record("[UInt8].init(_:endianness:)", expected: 1) {
+            Self.record("[UInt8].init(_: Float, endianness: Binary.Endianness)", expected: 1) {
                 Benchmark.consume([UInt8](Self.float, endianness: .big))
             }
         }
