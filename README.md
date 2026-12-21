@@ -1,19 +1,80 @@
 # ieee-754
 
-Use this package when you need the IEEE 754 operations Swift doesn't spell out for `Float` and `Double`: reading and writing their binary32 and binary64 bytes, the standard's minimum and maximum, total order, signaling comparisons, NaN payloads, and exception flags. Start from `Double.bytes(endianness:)` and `Double.init(bytes:endianness:)` for bytes, and from the namespaces under `IEEE.`754``, such as `IEEE.`754`.MinMax` and `IEEE.`754`.Comparison`, for the operations.
+Use this package when you need the IEEE 754 operations Swift doesn't spell out for Float and Double: reading and writing their binary32 and binary64 bytes, the standard's minimum and maximum, total order, signaling comparisons, NaN payloads, and exception flags.
 
-## Laws
+Class: standard.
 
-- Bytes are the value's bit pattern, little-endian unless you ask for big-endian. Signed zeros, infinities and subnormals keep their bits.
-- Decoding a single value needs exactly 4 bytes for `Float` and 8 for `Double`, and gives nil otherwise. Decoding an array gives nil unless the byte count is a multiple of the element size.
-- `IEEE.`754`.Exceptions` is a software flag store, not the FPU's. Arithmetic never sets it. Only `IEEE.`754`.Exceptions.raise(_:)` and a signaling comparison with a NaN operand do. Its flags are shared by every thread and task in the process.
-- `Float.Exception.test()` reads the hardware FPU flags instead, and `Double.Exception` reads the same flags. Where the C shims aren't built, such as on Windows and visionOS, it always reports no flags.
-- A signaling comparison with a NaN operand raises `invalid` and returns false, except `IEEE.`754`.Comparison.Signaling.notEqual(_:_:)`, which returns true. Signaling comparisons and `IEEE.`754`.RoundingControl` exist only where the C shims are built.
-- `IEEE.`754`.RoundingControl.withMode(_:_:)` sets the thread's FPU rounding mode for the body and restores the previous mode afterwards, also when the body throws. It traps if the mode can't be set.
-- `IEEE.`754`.MinMax.minimum(_:_:)` and `IEEE.`754`.MinMax.maximum(_:_:)` return NaN if either operand is NaN. The `Number` variants return the other operand instead, and NaN only when both are NaN. All of them treat `-0.0` as less than `0.0`. The magnitude variants break a tie in magnitude the same way.
-- `IEEE.`754`.Comparison.totalOrder(_:_:)` orders `-0.0` before `0.0`, and positive NaN after every number.
-- `IEEE.`754`.Rounding.round(_:)` rounds ties to even, so `4.5` becomes `4.0`. Use `IEEE.`754`.Rounding.roundAwayFromZero(_:)` for ties away from zero.
-- Conversions to `Int` and `UInt` return nil for NaN, infinity and values outside the integer's range, instead of trapping. The plain ones round ties to even, and the `Truncating` ones round toward zero. `UInt` conversions return nil for any negative value, even one that would round to zero.
-- `IEEE.`754`.NextOperations.nextAfter(_:toward:)` between two zeros of opposite sign returns the target, so the sign changes. A NaN operand gives NaN.
-- `IEEE.`754`.Scaling.logB(_:)` returns `Int.min` for zero and `Int.max` for infinity and NaN.
-- `IEEE.`754`.Payload.encodeSignalingNaN(payload:)` uses payload 1 when the payload is 0, because a signaling NaN with payload 0 would be infinity.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ieee-754", branch: "main")`
+- `.product(name: "IEEE 754", package: "ieee-754")`
+
+## Products
+
+- `IEEE 754` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IEEE_754
+
+- `Array.IEEE754` (struct)
+- `Double.Exception` (enum)
+- `Double.Exception.State` (typealias)
+- `Double.IEEE754` (struct)
+- `Float.Exception` (enum)
+- `Float.Exception.State` (struct)
+- `Float.IEEE754` (struct)
+- `IEEE.754` (enum)
+- `IEEE.754.Arithmetic` (enum)
+- `IEEE.754.Binary128` (enum)
+- `IEEE.754.Binary128.SpecialValuesDocumentation` (enum)
+- `IEEE.754.Binary16` (enum)
+- `IEEE.754.Binary256` (enum)
+- `IEEE.754.Binary256.SpecialValuesDocumentation` (enum)
+- `IEEE.754.Binary32` (enum)
+- `IEEE.754.Binary32.SpecialValues` (enum)
+- `IEEE.754.Binary64` (enum)
+- `IEEE.754.Binary64.SpecialValues` (enum)
+- `IEEE.754.Classification` (enum)
+- `IEEE.754.Classification.NumberClass` (enum)
+- `IEEE.754.Classification.NumberClass.Finite` (enum)
+- `IEEE.754.Classification.NumberClass.NaN` (enum)
+- `IEEE.754.Comparison` (enum)
+- `IEEE.754.Comparison.Predicate` (enum)
+- `IEEE.754.Comparison.Predicate.EqualityMode` (enum)
+- `IEEE.754.Comparison.Predicate.OrderingMode` (enum)
+- `IEEE.754.Comparison.Signaling` (enum)
+- `IEEE.754.Conversions` (enum)
+- `IEEE.754.Exceptions` (enum)
+- `IEEE.754.Exceptions.Flag` (enum)
+- `IEEE.754.Exceptions.Raised` (struct)
+- `IEEE.754.MinMax` (enum)
+- `IEEE.754.MinMax.Operation` (enum)
+- `IEEE.754.MinMax.Operation.Mode` (enum)
+- `IEEE.754.NextOperations` (enum)
+- `IEEE.754.NextOperations.Direction` (enum)
+- `IEEE.754.NextOperations.Direction.Target` (enum)
+- `IEEE.754.Outcome` (struct)
+- `IEEE.754.Payload` (enum)
+- `IEEE.754.Payload.NaNType` (enum)
+- `IEEE.754.Rounding` (enum)
+- `IEEE.754.Rounding.Direction` (enum)
+- `IEEE.754.Rounding.Direction.Sign` (enum)
+- `IEEE.754.Rounding.Direction.TieBreaking` (enum)
+- `IEEE.754.Rounding.Mode` (enum)
+- `IEEE.754.RoundingControl` (enum)
+- `IEEE.754.RoundingControl.Error` (enum)
+- `IEEE.754.RoundingControl.Mode` (enum)
+- `IEEE.754.Scaling` (enum)
+- `IEEE.754.SignOperations` (enum)
+- `IEEE.754.Status` (struct)
