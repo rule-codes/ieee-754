@@ -148,15 +148,20 @@
         func `rounding control does not allocate`() throws {
             let mode = IEEE.`754`.RoundingControl.get()
             Self.record("IEEE.`754`.RoundingControl.set(_:)", expected: 0) {
-                try? IEEE.`754`.RoundingControl.set(mode)
+                do throws(IEEE.`754`.RoundingControl.Error) {
+                    try IEEE.`754`.RoundingControl.set(mode)
+                } catch {
+                    Issue.record(error)
+                }
             }
             Self.record("IEEE.`754`.RoundingControl.withMode(_:_:)", expected: 0) {
-                Benchmark.consume(
-                    (try? IEEE.`754`.RoundingControl.withMode(mode) {
-                        () throws(IEEE.`754`.RoundingControl.Error) in 1
-                    })
-                        ?? 0
-                )
+                do throws(IEEE.`754`.RoundingControl.Error) {
+                    Benchmark.consume(
+                        try IEEE.`754`.RoundingControl.withMode(mode) { () throws(IEEE.`754`.RoundingControl.Error) in 1 }
+                    )
+                } catch {
+                    Issue.record(error)
+                }
             }
         }
 
