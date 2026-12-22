@@ -53,3 +53,5 @@ extension IEEE.`754`.Comparison {
         }
     }
 }
+
+extension IEEE.`754`.Comparison.Predicate: Swift.Hashable {}

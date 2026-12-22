@@ -7,3 +7,5 @@ extension IEEE.`754`.Payload {
         case signaling(payload: UInt64)
     }
 }
+
+extension IEEE.`754`.Payload.NaNType: Swift.Hashable {}

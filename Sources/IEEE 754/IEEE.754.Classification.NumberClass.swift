@@ -9,3 +9,5 @@ extension IEEE.`754`.Classification {
         case negative(Finite)
     }
 }
+
+extension IEEE.`754`.Classification.NumberClass: Swift.Hashable {}

@@ -53,3 +53,6 @@ extension Double.IEEE754 {
         double.bitPattern
     }
 }
+
+extension Double.IEEE754: Swift.Equatable {}
+extension Double.IEEE754: Swift.Hashable {}

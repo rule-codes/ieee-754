@@ -20,3 +20,6 @@ extension IEEE.`754`.Exceptions.Raised {
         IEEE.`754`.Exceptions.Flag.allCases.filter { IEEE.`754`.Exceptions.test($0) }
     }
 }
+
+extension IEEE.`754`.Exceptions.Raised: Swift.Equatable {}
+extension IEEE.`754`.Exceptions.Raised: Swift.Hashable {}

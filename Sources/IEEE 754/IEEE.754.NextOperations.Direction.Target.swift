@@ -28,3 +28,5 @@ extension IEEE.`754`.NextOperations.Direction.Target {
         }
     }
 }
+
+extension IEEE.`754`.NextOperations.Direction.Target: Swift.Hashable {}

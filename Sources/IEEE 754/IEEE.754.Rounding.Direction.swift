@@ -9,3 +9,5 @@ extension IEEE.`754`.Rounding {
         case toNearest(TieBreaking)
     }
 }
+
+extension IEEE.`754`.Rounding.Direction: Swift.Hashable {}

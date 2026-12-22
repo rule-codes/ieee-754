@@ -5,3 +5,5 @@ extension IEEE.`754`.NextOperations {
         case toward(Target)
     }
 }
+
+extension IEEE.`754`.NextOperations.Direction: Swift.Hashable {}

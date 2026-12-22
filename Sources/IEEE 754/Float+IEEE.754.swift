@@ -53,3 +53,6 @@ extension Float.IEEE754 {
         float.bitPattern
     }
 }
+
+extension Float.IEEE754: Swift.Equatable {}
+extension Float.IEEE754: Swift.Hashable {}

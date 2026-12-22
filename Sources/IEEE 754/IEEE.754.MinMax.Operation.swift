@@ -9,3 +9,5 @@ extension IEEE.`754`.MinMax {
         case magnitude(Mode, preferNumber: Bool)
     }
 }
+
+extension IEEE.`754`.MinMax.Operation: Swift.Hashable {}

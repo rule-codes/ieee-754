@@ -31,3 +31,5 @@ extension Float.Exception {
         }
     }
 }
+
+extension Float.Exception.State: Swift.Hashable {}

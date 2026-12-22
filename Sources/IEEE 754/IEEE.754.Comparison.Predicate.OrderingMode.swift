@@ -7,3 +7,5 @@ extension IEEE.`754`.Comparison.Predicate {
         case greater(orEqual: Bool)
     }
 }
+
+extension IEEE.`754`.Comparison.Predicate.OrderingMode: Swift.Hashable {}
