@@ -165,7 +165,7 @@
             }
         }
 
-        #if canImport(FloatingPointTypes) && compiler(>=5.9)
+        #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
             @Test
             func `Float16 conversions do not allocate`() {
                 let half: Float16 = 1.5

@@ -26,25 +26,20 @@ extension IEEE.`754`.Binary16 {
     public static let emax: Int = 15
 }
 
-#if canImport(FloatingPointTypes) && compiler(>=5.9)
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
     extension IEEE.`754`.Binary16 {
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         public static let epsilon: Float16 = 0x1.0p-10
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         public static let minNormal: Float16 = Float16.leastNormalMagnitude
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         public static let minSubnormal: Float16 = Float16.leastNonzeroMagnitude
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         public static let maxNormal: Float16 = Float16.greatestFiniteMagnitude
     }
 
     extension IEEE.`754`.Binary16 {
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         @inlinable
         public static func bytes(
             from value: Float16,
@@ -58,7 +53,6 @@ extension IEEE.`754`.Binary16 {
             }
         }
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         @inlinable
         public static func value(
             from bytes: [UInt8],
@@ -67,7 +61,7 @@ extension IEEE.`754`.Binary16 {
             guard bytes.count == byteSize else { return nil }
 
             let bitPattern: UInt16 = bytes.withUnsafeBytes { buffer in
-                let loaded = buffer.loadUnaligned(fromByteOffset: 0, as: UInt16.self)
+                let loaded = unsafe buffer.loadUnaligned(fromByteOffset: 0, as: UInt16.self)
                 switch endianness {
                 case .little:
                     return UInt16(littleEndian: loaded)

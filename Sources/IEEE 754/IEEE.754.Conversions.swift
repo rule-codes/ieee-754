@@ -15,27 +15,23 @@ extension IEEE.`754`.Conversions {
         Float(value)
     }
 
-    #if canImport(FloatingPointTypes) && compiler(>=5.9)
+    #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         @inlinable
         public static func float16ToFloat(_ value: Float16) -> Float {
             Float(value)
         }
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         @inlinable
         public static func floatToFloat16(_ value: Float) -> Float16 {
             Float16(value)
         }
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         @inlinable
         public static func float16ToDouble(_ value: Float16) -> Double {
             Double(value)
         }
 
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         @inlinable
         public static func doubleToFloat16(_ value: Double) -> Float16 {
             Float16(value)

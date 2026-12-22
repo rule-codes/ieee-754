@@ -86,7 +86,7 @@ extension `IEEE.754.Binary16 Tests`.Test {
     }
 }
 
-#if canImport(FloatingPointTypes) && compiler(>=5.9)
+#if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
     extension `IEEE.754.Binary16 Tests`.Test {
         @Suite(
             .enabled(
@@ -98,7 +98,6 @@ extension `IEEE.754.Binary16 Tests`.Test {
                 }()
             )
         )
-        @available(macOS 14.0, iOS 17.0, watchOS 10.0, tvOS 17.0, *)
         struct Value {
             @Test func `Epsilon Value`() {
                 let epsilon = IEEE.`754`.Binary16.epsilon
