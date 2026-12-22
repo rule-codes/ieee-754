@@ -426,3 +426,27 @@ extension `IEEE.754.Classification Tests`.Test {
         }
     }
 }
+
+extension `IEEE.754.Classification Tests`.Test {
+    @Suite
+    struct FloatPredicates {
+        typealias Classification = IEEE.`754`.Classification
+
+        @Test(arguments: [
+            (0.0 as Float, "zero"), (-0.0, "zero"), (1.5, "normal"), (Float.leastNonzeroMagnitude, "subnormal"), (-.infinity, "infinite"), (.nan, "quiet"),
+            (.signalingNaN, "signaling"),
+        ])
+        func `each predicate holds for its own class only`(value: Float, name: String) {
+            #expect(Classification.isZero(value) == (name == "zero"))
+            #expect(Classification.isSubnormal(value) == (name == "subnormal"))
+            #expect(Classification.isInfinite(value) == (name == "infinite"))
+            #expect(Classification.isNaN(value) == (name == "quiet" || name == "signaling"))
+            #expect(Classification.isSignaling(value) == (name == "signaling"))
+        }
+
+        @Test func `a binary number is canonical in radix two`() {
+            #expect(Classification.isCanonical(1.5 as Float))
+            #expect(Classification.radix(1.5 as Float) == 2)
+        }
+    }
+}

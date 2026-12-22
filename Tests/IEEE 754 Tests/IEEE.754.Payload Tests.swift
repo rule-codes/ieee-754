@@ -319,3 +319,20 @@ extension `IEEE.754.Payload Tests`.Test {
         }
     }
 }
+
+extension `IEEE.754.Payload Tests`.Test {
+    @Suite
+    struct DoubleNaNType {
+        @Test(arguments: [IEEE.`754`.Payload.NaNType.quiet(payload: 0), .quiet(payload: 0x0007_FFFF_FFFF_FFFF), .signaling(payload: 1)])
+        func `a NaN is read back as the kind and payload it was made of`(type: IEEE.`754`.Payload.NaNType) {
+            let nan: Double = IEEE.`754`.Payload.encode(type)
+            #expect(nan.isNaN)
+            #expect(IEEE.`754`.Payload.decode(nan) == type)
+        }
+
+        @Test func `a number has no payload`() {
+            #expect(IEEE.`754`.Payload.decode(1.5) == nil)
+            #expect(IEEE.`754`.Payload.decode(Double.infinity) == nil)
+        }
+    }
+}

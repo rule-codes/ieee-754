@@ -65,6 +65,8 @@ let package = Package(
             name: "IEEE 754 Tests",
             dependencies: [
                 .target(name: "IEEE 754"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "Dependency", package: "dependency"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"

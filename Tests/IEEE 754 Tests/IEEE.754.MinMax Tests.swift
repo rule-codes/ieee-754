@@ -446,3 +446,57 @@ extension `IEEE.754.MinMax Tests`.Test {
         }
     }
 }
+
+extension `IEEE.754.MinMax Tests`.Test {
+    @Suite
+    struct Laws {
+        typealias MinMax = IEEE.`754`.MinMax
+
+        static let modes: [MinMax.Operation.Mode] = [.minimum, .maximum]
+
+        static func operations(_ mode: MinMax.Operation.Mode) -> [MinMax.Operation] {
+            [.standard(mode), .number(mode), .magnitude(mode, preferNumber: false), .magnitude(mode, preferNumber: true)]
+        }
+
+        static func prefersNumber(_ operation: MinMax.Operation) -> Bool {
+            switch operation {
+            case .standard, .magnitude(_, preferNumber: false): false
+            case .number, .magnitude(_, preferNumber: true): true
+            }
+        }
+
+        @Test func `the minimum of two zeros is negative and the maximum positive, in either order`() {
+            for mode in Self.modes {
+                for operation in Self.operations(mode) {
+                    let sign: FloatingPointSign = mode == .minimum ? .minus : .plus
+                    #expect(MinMax.apply(0.0 as Double, -0.0, operation: operation).sign == sign, "\(operation)")
+                    #expect(MinMax.apply(-0.0 as Double, 0.0, operation: operation).sign == sign, "\(operation)")
+                    #expect(MinMax.apply(0.0 as Float, -0.0, operation: operation).sign == sign, "\(operation)")
+                    #expect(MinMax.apply(-0.0 as Float, 0.0, operation: operation).sign == sign, "\(operation)")
+                }
+            }
+        }
+
+        @Test func `one NaN gives way to a number only where numbers are preferred, and two give a NaN`() {
+            for operation in Self.modes.flatMap(Self.operations) {
+                let prefersNumber = Self.prefersNumber(operation)
+                for result in [MinMax.apply(.nan, 2 as Double, operation: operation), MinMax.apply(2 as Double, .nan, operation: operation)] {
+                    #expect(prefersNumber ? result == 2 : result.isNaN, "\(operation)")
+                }
+                for result in [MinMax.apply(.nan, 2 as Float, operation: operation), MinMax.apply(2 as Float, .nan, operation: operation)] {
+                    #expect(prefersNumber ? result == 2 : result.isNaN, "\(operation)")
+                }
+                #expect(MinMax.apply(Double.nan, .nan, operation: operation).isNaN, "\(operation)")
+                #expect(MinMax.apply(Float.nan, .nan, operation: operation).isNaN, "\(operation)")
+            }
+        }
+
+        @Test func `a magnitude is compared without the sign and returned with it`() {
+            for preferNumber in [false, true] {
+                #expect(MinMax.apply(-3 as Float, 2, operation: .magnitude(.minimum, preferNumber: preferNumber)) == 2)
+                #expect(MinMax.apply(-3 as Float, 2, operation: .magnitude(.maximum, preferNumber: preferNumber)) == -3)
+                #expect(MinMax.apply(-2 as Float, 2, operation: .magnitude(.minimum, preferNumber: preferNumber)) == -2)
+            }
+        }
+    }
+}
