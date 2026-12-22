@@ -1,4 +1,3 @@
-public import Dependency
 import Synchronization
 
 extension IEEE.`754` {
@@ -8,26 +7,29 @@ extension IEEE.`754` {
 
 extension IEEE.`754`.Exceptions {
 
-    @usableFromInline
-    static var state: ExceptionState {
-        Dependency.Scope[ExceptionState.self]
+    @TaskLocal
+    static var state = ExceptionState()
+}
+
+extension IEEE.`754`.Exceptions {
+
+    public static func withClearFlags<Result, Failure: Swift::Error>(
+        _ operation: () throws(Failure) -> Result
+    ) throws(Failure) -> Result {
+        let result: Swift.Result<Result, Failure> = $state.withValue(ExceptionState()) {
+            do throws(Failure) { return .success(try operation()) } catch { return .failure(error) }
+        }
+        return try result.get()
     }
-}
 
-extension IEEE.`754`.Exceptions.ExceptionState {
-    @usableFromInline
-    static let _global = IEEE.`754`.Exceptions.ExceptionState()
-}
-
-extension IEEE.`754`.Exceptions.ExceptionState: Dependency.Key {
-    @usableFromInline
-    typealias Value = IEEE.`754`.Exceptions.ExceptionState
-
-    @usableFromInline
-    static var liveValue: IEEE.`754`.Exceptions.ExceptionState { _global }
-
-    @usableFromInline
-    static var testValue: IEEE.`754`.Exceptions.ExceptionState { .init() }
+    public static func withClearFlags<Result, Failure: Swift::Error>(
+        _ operation: () async throws(Failure) -> Result
+    ) async throws(Failure) -> Result {
+        let result: Swift.Result<Result, Failure> = await $state.withValue(ExceptionState()) {
+            do throws(Failure) { return .success(try await operation()) } catch { return .failure(error) }
+        }
+        return try result.get()
+    }
 }
 
 extension IEEE.`754`.Exceptions.ExceptionState {

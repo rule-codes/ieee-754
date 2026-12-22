@@ -55,7 +55,7 @@ import Testing
 extension `IEEE.754.Exceptions Tests`.Test {
     @Suite
     struct SwiftAPIWrapper {
-        @Test func `clear All Exceptions`() {
+        @Test(.ownExceptions) func `clear All Exceptions`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.invalidOperation)
             #expect(!IEEE.`754`.Exceptions.divisionByZero)
@@ -64,7 +64,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             #expect(!IEEE.`754`.Exceptions.inexact)
         }
 
-        @Test func `raise And Test Exception`() {
+        @Test(.ownExceptions) func `raise And Test Exception`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
 
@@ -72,7 +72,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             #expect(!IEEE.`754`.Exceptions.overflow)
         }
 
-        @Test func `fpu Exception Detection`() {
+        @Test(.ownExceptions) func `fpu Exception Detection`() {
             Float.exception.clear()
 
             _ = 1.0 / 3.0
@@ -83,7 +83,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             #expect(fpuState.division == false || fpuState.division == true)
         }
 
-        @Test func `fpu State Equatable`() {
+        @Test(.ownExceptions) func `fpu State Equatable`() {
             Float.exception.clear()
             let state1 = Float.exception.test()
             let state2 = Float.exception.test()
@@ -97,7 +97,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
     extension `IEEE.754.Exceptions Tests`.Test {
         @Suite
         struct SignalingComparisons {
-            @Test func `signaling Equal Normal`() {
+            @Test(.ownExceptions) func `signaling Equal Normal`() {
                 IEEE.`754`.Exceptions.clear()
 
                 let result = IEEE.`754`.Comparison.Signaling.equal(3.14, 3.14)
@@ -105,7 +105,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
                 #expect(!IEEE.`754`.Exceptions.invalidOperation)
             }
 
-            @Test func `signaling Equal NaN`() {
+            @Test(.ownExceptions) func `signaling Equal NaN`() {
                 IEEE.`754`.Exceptions.clear()
 
                 let result = IEEE.`754`.Comparison.Signaling.equal(Double.nan, 3.14)
@@ -113,7 +113,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
                 #expect(IEEE.`754`.Exceptions.invalidOperation)
             }
 
-            @Test func `signaling Less Normal`() {
+            @Test(.ownExceptions) func `signaling Less Normal`() {
                 IEEE.`754`.Exceptions.clear()
 
                 #expect(IEEE.`754`.Comparison.Signaling.less(2.0, 3.0) == true)
@@ -121,7 +121,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
                 #expect(!IEEE.`754`.Exceptions.invalidOperation)
             }
 
-            @Test func `signaling Less NaN`() {
+            @Test(.ownExceptions) func `signaling Less NaN`() {
                 IEEE.`754`.Exceptions.clear()
 
                 let result = IEEE.`754`.Comparison.Signaling.less(Double.nan, 3.14)
@@ -129,14 +129,14 @@ extension `IEEE.754.Exceptions Tests`.Test {
                 #expect(IEEE.`754`.Exceptions.invalidOperation)
             }
 
-            @Test func `signaling Greater Float`() {
+            @Test(.ownExceptions) func `signaling Greater Float`() {
                 IEEE.`754`.Exceptions.clear()
 
                 #expect(IEEE.`754`.Comparison.Signaling.greater(Float(3.0), Float(2.0)) == true)
                 #expect(IEEE.`754`.Comparison.Signaling.greater(Float(2.0), Float(3.0)) == false)
             }
 
-            @Test func `signaling Not Equal NaN`() {
+            @Test(.ownExceptions) func `signaling Not Equal NaN`() {
                 IEEE.`754`.Exceptions.clear()
 
                 let result = IEEE.`754`.Comparison.Signaling.notEqual(Double.nan, 3.14)
@@ -151,7 +151,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
     @Suite
     struct IntegrationScenarios {
         #if IEEE_754_SHIMS
-            @Test func `rounding And Exceptions`() throws {
+            @Test(.ownExceptions) func `rounding And Exceptions`() throws {
                 IEEE.`754`.Exceptions.clear()
 
                 IEEE.`754`.RoundingControl.withMode(.upward) {
@@ -166,7 +166,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
         #endif
 
         #if IEEE_754_SHIMS
-            @Test func `signaling Comparison Sets Exception`() {
+            @Test(.ownExceptions) func `signaling Comparison Sets Exception`() {
                 IEEE.`754`.Exceptions.clear()
 
                 _ = IEEE.`754`.Comparison.Signaling.equal(Float.nan, Float.nan)
@@ -177,7 +177,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             }
         #endif
 
-        @Test func `fpu And Thread Local Exceptions`() {
+        @Test(.ownExceptions) func `fpu And Thread Local Exceptions`() {
             IEEE.`754`.Exceptions.clear()
             Float.exception.clear()
 

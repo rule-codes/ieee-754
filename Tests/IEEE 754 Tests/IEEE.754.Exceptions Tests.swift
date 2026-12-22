@@ -7,42 +7,42 @@ enum `IEEE.754.Exceptions Tests` {}
 extension `IEEE.754.Exceptions Tests` {
     @Suite(.serialized)
     struct Test {
-        @Test func `Raise And Test Invalid`() {
+        @Test(.ownExceptions) func `Raise And Test Invalid`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
             #expect(IEEE.`754`.Exceptions.test(.invalid))
             #expect(!IEEE.`754`.Exceptions.test(.overflow))
         }
 
-        @Test func `Raise And Test Division By Zero`() {
+        @Test(.ownExceptions) func `Raise And Test Division By Zero`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.divisionByZero)
             #expect(IEEE.`754`.Exceptions.test(.divisionByZero))
             #expect(!IEEE.`754`.Exceptions.test(.invalid))
         }
 
-        @Test func `Raise And Test Overflow`() {
+        @Test(.ownExceptions) func `Raise And Test Overflow`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.overflow)
             #expect(IEEE.`754`.Exceptions.test(.overflow))
             #expect(!IEEE.`754`.Exceptions.test(.underflow))
         }
 
-        @Test func `Raise And Test Underflow`() {
+        @Test(.ownExceptions) func `Raise And Test Underflow`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.underflow)
             #expect(IEEE.`754`.Exceptions.test(.underflow))
             #expect(!IEEE.`754`.Exceptions.test(.overflow))
         }
 
-        @Test func `Raise And Test Inexact`() {
+        @Test(.ownExceptions) func `Raise And Test Inexact`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.inexact)
             #expect(IEEE.`754`.Exceptions.test(.inexact))
             #expect(!IEEE.`754`.Exceptions.test(.invalid))
         }
 
-        @Test func `Clear Specific Flag`() {
+        @Test(.ownExceptions) func `Clear Specific Flag`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
             IEEE.`754`.Exceptions.raise(.overflow)
@@ -54,7 +54,7 @@ extension `IEEE.754.Exceptions Tests` {
             #expect(IEEE.`754`.Exceptions.test(.overflow))
         }
 
-        @Test func `Clear All Flags`() {
+        @Test(.ownExceptions) func `Clear All Flags`() {
             IEEE.`754`.Exceptions.raise(.invalid)
             IEEE.`754`.Exceptions.raise(.divisionByZero)
             IEEE.`754`.Exceptions.raise(.overflow)
@@ -70,7 +70,7 @@ extension `IEEE.754.Exceptions Tests` {
             #expect(!IEEE.`754`.Exceptions.test(.inexact))
         }
 
-        @Test func `Multiple Flags`() {
+        @Test(.ownExceptions) func `Multiple Flags`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
             IEEE.`754`.Exceptions.raise(.overflow)
@@ -83,31 +83,31 @@ extension `IEEE.754.Exceptions Tests` {
             #expect(!IEEE.`754`.Exceptions.test(.divisionByZero))
         }
 
-        @Test func `Any Raised When No Flags`() {
+        @Test(.ownExceptions) func `Any Raised When No Flags`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.raised.any)
         }
 
-        @Test func `Any Raised When One Flag Set`() {
+        @Test(.ownExceptions) func `Any Raised When One Flag Set`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.overflow)
             #expect(IEEE.`754`.Exceptions.raised.any)
         }
 
-        @Test func `Any Raised When Multiple Flags`() {
+        @Test(.ownExceptions) func `Any Raised When Multiple Flags`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
             IEEE.`754`.Exceptions.raise(.inexact)
             #expect(IEEE.`754`.Exceptions.raised.any)
         }
 
-        @Test func `Get Raised Flags When None`() {
+        @Test(.ownExceptions) func `Get Raised Flags When None`() {
             IEEE.`754`.Exceptions.clear()
             let raised = IEEE.`754`.Exceptions.raised.flags
             #expect(raised.isEmpty)
         }
 
-        @Test func `Get Raised Flags When One`() {
+        @Test(.ownExceptions) func `Get Raised Flags When One`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.overflow)
             let raised = IEEE.`754`.Exceptions.raised.flags
@@ -115,7 +115,7 @@ extension `IEEE.754.Exceptions Tests` {
             #expect(raised.contains(.overflow))
         }
 
-        @Test func `Get Raised Flags When Multiple`() {
+        @Test(.ownExceptions) func `Get Raised Flags When Multiple`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
             IEEE.`754`.Exceptions.raise(.overflow)
@@ -127,7 +127,7 @@ extension `IEEE.754.Exceptions Tests` {
             #expect(raised.contains(.inexact))
         }
 
-        @Test func `Get Raised Flags When All`() {
+        @Test(.ownExceptions) func `Get Raised Flags When All`() {
             IEEE.`754`.Exceptions.clear()
             for flag in IEEE.`754`.Exceptions.Flag.allCases {
                 IEEE.`754`.Exceptions.raise(flag)
@@ -141,35 +141,35 @@ extension `IEEE.754.Exceptions Tests` {
 extension `IEEE.754.Exceptions Tests`.Test {
     @Suite(.serialized)
     struct Compatibility {
-        @Test func `Invalid Operation Property`() {
+        @Test(.ownExceptions) func `Invalid Operation Property`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.invalidOperation)
             IEEE.`754`.Exceptions.raise(.invalid)
             #expect(IEEE.`754`.Exceptions.invalidOperation)
         }
 
-        @Test func `Division By Zero Property`() {
+        @Test(.ownExceptions) func `Division By Zero Property`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.divisionByZero)
             IEEE.`754`.Exceptions.raise(.divisionByZero)
             #expect(IEEE.`754`.Exceptions.divisionByZero)
         }
 
-        @Test func `Overflow Property`() {
+        @Test(.ownExceptions) func `Overflow Property`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.overflow)
             IEEE.`754`.Exceptions.raise(.overflow)
             #expect(IEEE.`754`.Exceptions.overflow)
         }
 
-        @Test func `Underflow Property`() {
+        @Test(.ownExceptions) func `Underflow Property`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.underflow)
             IEEE.`754`.Exceptions.raise(.underflow)
             #expect(IEEE.`754`.Exceptions.underflow)
         }
 
-        @Test func `Inexact Property`() {
+        @Test(.ownExceptions) func `Inexact Property`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.inexact)
             IEEE.`754`.Exceptions.raise(.inexact)
@@ -212,7 +212,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
 extension `IEEE.754.Exceptions Tests`.Test {
     @Suite(.serialized)
     struct Idempotency {
-        @Test func `Raising Twice Has No Effect`() {
+        @Test(.ownExceptions) func `Raising Twice Has No Effect`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
             #expect(IEEE.`754`.Exceptions.test(.invalid))
@@ -221,7 +221,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             #expect(IEEE.`754`.Exceptions.test(.invalid))
         }
 
-        @Test func `Clearing Twice Has No Effect`() {
+        @Test(.ownExceptions) func `Clearing Twice Has No Effect`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.overflow)
             IEEE.`754`.Exceptions.clear(.overflow)
@@ -231,7 +231,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             #expect(!IEEE.`754`.Exceptions.test(.overflow))
         }
 
-        @Test func `Clear All On Empty State Has No Effect`() {
+        @Test(.ownExceptions) func `Clear All On Empty State Has No Effect`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.raised.any)
             IEEE.`754`.Exceptions.clear()
@@ -243,7 +243,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
 extension `IEEE.754.Exceptions Tests`.Test {
     @Suite(.serialized)
     struct Independence {
-        @Test func `Flags Are Independent`() {
+        @Test(.ownExceptions) func `Flags Are Independent`() {
             IEEE.`754`.Exceptions.clear()
 
             IEEE.`754`.Exceptions.raise(.invalid)
@@ -261,7 +261,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             #expect(!IEEE.`754`.Exceptions.test(.inexact))
         }
 
-        @Test func `Clearing One Flag Does Not Affect Others`() {
+        @Test(.ownExceptions) func `Clearing One Flag Does Not Affect Others`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
             IEEE.`754`.Exceptions.raise(.overflow)
@@ -279,12 +279,12 @@ extension `IEEE.754.Exceptions Tests`.Test {
 extension `IEEE.754.Exceptions Tests`.Test {
     @Suite(.serialized)
     struct Thread {
-        @Test func `Initial State Is Clean`() {
+        @Test(.ownExceptions) func `Initial State Is Clean`() {
             IEEE.`754`.Exceptions.clear()
             #expect(!IEEE.`754`.Exceptions.raised.any)
         }
 
-        @Test func `State Can Be Set And Queried`() {
+        @Test(.ownExceptions) func `State Can Be Set And Queried`() {
             IEEE.`754`.Exceptions.clear()
             IEEE.`754`.Exceptions.raise(.invalid)
             #expect(IEEE.`754`.Exceptions.test(.invalid))
@@ -292,7 +292,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             #expect(!IEEE.`754`.Exceptions.test(.invalid))
         }
 
-        @Test(.timeLimit(.minutes(1))) func `Raised Flag Is Visible Across Sibling Tasks Without An Explicit Scope`() async {
+        @Test(.ownExceptions, .timeLimit(.minutes(1))) func `Raised Flag Is Visible Across Sibling Tasks Without An Explicit Scope`() async {
             IEEE.`754`.Exceptions.clear()
 
             await withTaskGroup(of: Void.self) { group in
@@ -314,7 +314,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
     extension `IEEE.754.Exceptions Tests`.Test {
         @Suite(.serialized)
         struct SingleStoreDiscipline {
-            @Test func `Raise Does Not Leak Into C Shim Thread Local Store`() {
+            @Test(.ownExceptions) func `Raise Does Not Leak Into C Shim Thread Local Store`() {
                 ieee754_clear_all_exceptions()
                 IEEE.`754`.Exceptions.clear()
 
@@ -329,7 +329,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
                 ieee754_clear_all_exceptions()
             }
 
-            @Test func `C Shim Thread Local Raise Is Not Visible Through Swift Test`() {
+            @Test(.ownExceptions) func `C Shim Thread Local Raise Is Not Visible Through Swift Test`() {
                 ieee754_clear_all_exceptions()
                 IEEE.`754`.Exceptions.clear()
 
@@ -343,7 +343,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
                 ieee754_clear_all_exceptions()
             }
 
-            @Test func `Clear Does Not Touch C Shim Thread Local Store`() {
+            @Test(.ownExceptions) func `Clear Does Not Touch C Shim Thread Local Store`() {
                 ieee754_clear_all_exceptions()
                 IEEE.`754`.Exceptions.clear()
 

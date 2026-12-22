@@ -1,5 +1,4 @@
 #if IEEE_754_SHIMS
-    import Dependency
     import IEEE_754
     import Testing
 
@@ -40,9 +39,9 @@
             return (holds, IEEE.`754`.Exceptions.raised.flags)
         }
 
-        @Test
+        @Test(.ownExceptions)
         func `ordered numbers compare without a flag, and a NaN on either side raises invalid`() {
-            Dependency.Scope.with(mode: .test) {
+            IEEE.`754`.Exceptions.withClearFlags {
                 for relation in Self.relations {
                     let cases: [(Double, Double, Bool)] = [
                         (1, 2, relation.less), (2, 2, relation.equal), (-0.0, 0.0, relation.equal), (2, 1, relation.greater),

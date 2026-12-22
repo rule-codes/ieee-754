@@ -31,10 +31,6 @@ let package = Package(
             url: "https://github.com/rule-codes/decimal",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/dependency",
-            branch: "main"
-        ),
     ],
     targets: [
         .target(
@@ -47,7 +43,6 @@ let package = Package(
                 .product(name: "IEEE", package: "ieee"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Decimal", package: "decimal"),
-                .product(name: "Dependency", package: "dependency"),
                 .target(
                     name: "IEEE 754 Shims",
                     condition: .when(platforms: [.macOS, .linux, .iOS, .tvOS, .watchOS])
@@ -66,7 +61,6 @@ let package = Package(
             dependencies: [
                 .target(name: "IEEE 754"),
                 .product(name: "Binary", package: "binary"),
-                .product(name: "Dependency", package: "dependency"),
                 .product(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
