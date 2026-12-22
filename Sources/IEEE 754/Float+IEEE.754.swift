@@ -2,10 +2,6 @@ public import Binary
 
 extension Float {
 
-    public static var ieee754: IEEE754.Type {
-        IEEE754.self
-    }
-
     public var ieee754: IEEE754 {
         IEEE754(float: self)
     }

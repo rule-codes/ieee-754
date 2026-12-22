@@ -27,9 +27,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### IEEE_754
 
-- `Array.IEEE754` (struct)
-- `Double.Exception` (enum)
-- `Double.Exception.State` (typealias)
 - `Double.IEEE754` (struct)
 - `Float.Exception` (enum)
 - `Float.Exception.State` (struct)
@@ -64,17 +61,14 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IEEE.754.NextOperations` (enum)
 - `IEEE.754.NextOperations.Direction` (enum)
 - `IEEE.754.NextOperations.Direction.Target` (enum)
-- `IEEE.754.Outcome` (struct)
 - `IEEE.754.Payload` (enum)
 - `IEEE.754.Payload.NaNType` (enum)
 - `IEEE.754.Rounding` (enum)
 - `IEEE.754.Rounding.Direction` (enum)
 - `IEEE.754.Rounding.Direction.Sign` (enum)
 - `IEEE.754.Rounding.Direction.TieBreaking` (enum)
-- `IEEE.754.Rounding.Mode` (enum)
 - `IEEE.754.RoundingControl` (enum)
 - `IEEE.754.RoundingControl.Error` (enum)
 - `IEEE.754.RoundingControl.Mode` (enum)
 - `IEEE.754.Scaling` (enum)
 - `IEEE.754.SignOperations` (enum)
-- `IEEE.754.Status` (struct)

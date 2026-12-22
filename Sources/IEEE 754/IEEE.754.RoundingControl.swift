@@ -25,17 +25,11 @@
             _ body: () throws(E) -> T
         ) throws(E) -> T {
             let originalMode = get()
-            do {
-                try set(mode)
-            } catch {
-                preconditionFailure("The requested IEEE 754 rounding mode is unsupported")
-            }
+            let isSet = ieee754_set_rounding_mode(mode.cValue) == 0
+            precondition(isSet)
             defer {
-                do {
-                    try set(originalMode)
-                } catch {
-                    preconditionFailure("The original IEEE 754 rounding mode could not be restored")
-                }
+                let isRestored = ieee754_set_rounding_mode(originalMode.cValue) == 0
+                precondition(isRestored)
             }
             return try body()
         }
