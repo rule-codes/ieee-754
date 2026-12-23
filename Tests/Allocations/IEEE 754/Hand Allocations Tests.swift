@@ -165,6 +165,28 @@
             }
         }
 
+        @Test
+        func `binary16 bit pattern conversions do not allocate`() {
+            Self.record("IEEE.`754`.Binary16.float(bitPattern:)", expected: 0) {
+                Benchmark.consume(IEEE.`754`.Binary16.float(bitPattern: 0x3E00))
+            }
+            Self.record("IEEE.`754`.Binary16.double(bitPattern:)", expected: 0) {
+                Benchmark.consume(IEEE.`754`.Binary16.double(bitPattern: 0x3E00))
+            }
+            Self.record("IEEE.`754`.Binary16.bitPattern(rounding: Float)", expected: 0) {
+                Benchmark.consume(IEEE.`754`.Binary16.bitPattern(rounding: 1.5 as Float))
+            }
+            Self.record("IEEE.`754`.Binary16.bitPattern(rounding: Double)", expected: 0) {
+                Benchmark.consume(IEEE.`754`.Binary16.bitPattern(rounding: 1.5 as Double))
+            }
+            Self.record("IEEE.`754`.Binary16.bitPattern(exactly: Float)", expected: 0) {
+                Benchmark.consume(IEEE.`754`.Binary16.bitPattern(exactly: 1.5 as Float))
+            }
+            Self.record("IEEE.`754`.Binary16.bitPattern(exactly: Double)", expected: 0) {
+                Benchmark.consume(IEEE.`754`.Binary16.bitPattern(exactly: 1.5 as Double))
+            }
+        }
+
         #if !((os(macOS) || targetEnvironment(macCatalyst)) && arch(x86_64))
             @Test
             func `Float16 conversions do not allocate`() {
