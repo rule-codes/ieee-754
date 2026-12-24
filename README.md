@@ -36,6 +36,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IEEE.754.Binary128` (enum)
 - `IEEE.754.Binary128.SpecialValuesDocumentation` (enum)
 - `IEEE.754.Binary16` (enum)
+- `IEEE.754.Binary16.SpecialValues` (enum)
 - `IEEE.754.Binary256` (enum)
 - `IEEE.754.Binary256.SpecialValuesDocumentation` (enum)
 - `IEEE.754.Binary32` (enum)
