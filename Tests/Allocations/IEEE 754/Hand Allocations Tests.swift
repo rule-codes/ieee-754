@@ -125,6 +125,20 @@
         }
 
         @Test
+        func `a scope of clear flags allocates the state its tasks share`() {
+            Self.record("IEEE.`754`.Exceptions.withClearFlags(_: () throws(Failure) -> Result)", expected: 1) {
+                Benchmark.consume(IEEE.`754`.Exceptions.withClearFlags { 1 })
+            }
+        }
+
+        @Test
+        func `an async scope of clear flags allocates the state its tasks share`() {
+            Self.record("IEEE.`754`.Exceptions.withClearFlags(_: () async throws(Failure) -> Result)", expected: 1) {
+                Benchmark.consume(await IEEE.`754`.Exceptions.withClearFlags { 1 })
+            }
+        }
+
+        @Test
         func `raised exceptions do not allocate`() {
             Self.record("IEEE.`754`.Exceptions.Raised.any", expected: 0) {
                 Benchmark.consume(IEEE.`754`.Exceptions.raised.any)
