@@ -31,6 +31,7 @@ let package = Package(
             url: "https://github.com/rule-codes/decimal",
             branch: "main"
         ),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
     ],
     targets: [
         .target(
@@ -40,6 +41,7 @@ let package = Package(
         .target(
             name: "IEEE 754",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "IEEE", package: "ieee"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Decimal", package: "decimal"),
