@@ -29,7 +29,11 @@ extension IEEE.`754`.NextOperations {
             return value.nextDown
 
         case .toward(.value(let target)):
-            return nextAfter(value, toward: Float(target))
+            let widened = Double(value)
+            if target.isNaN || widened == target {
+                return nextAfter(value, toward: Float(target))
+            }
+            return nextAfter(value, toward: widened < target ? .infinity : -.infinity)
         }
     }
 }

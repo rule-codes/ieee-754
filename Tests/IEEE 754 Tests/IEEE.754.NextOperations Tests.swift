@@ -303,6 +303,35 @@ extension `IEEE.754.NextOperations Tests` {
         }
 
         @Test
+        func `a Float steps to the side of a Double target that rounds to the value`() {
+            let one: Float = 1
+            let above = 1 + 0x1p-40
+            let below = 1 - 0x1p-40
+            #expect(NextOperations.next(one, direction: .toward(.value(above))) == one.nextUp)
+            #expect(NextOperations.next(one, direction: .toward(.value(below))) == one.nextDown)
+            #expect(NextOperations.next(-one, direction: .toward(.value(-above))) == (-one).nextDown)
+            #expect(NextOperations.next(-one, direction: .toward(.value(-below))) == (-one).nextUp)
+        }
+
+        @Test
+        func `a Float steps to the side of a Double target beyond its range or below its smallest step`() {
+            let zero: Float = 0
+            #expect(NextOperations.next(zero, direction: .toward(.value(0x1p-200))) == zero.nextUp)
+            #expect(NextOperations.next(zero, direction: .toward(.value(-0x1p-200))) == zero.nextDown)
+            let infinity = Float.infinity
+            #expect(NextOperations.next(infinity, direction: .toward(.value(1e300))) == .greatestFiniteMagnitude)
+            #expect(NextOperations.next(-infinity, direction: .toward(.value(-1e300))) == -.greatestFiniteMagnitude)
+            #expect(NextOperations.next(infinity, direction: .toward(.value(.infinity))) == infinity)
+        }
+
+        @Test
+        func `a Float toward an equal Double zero takes its sign, and a NaN gives a NaN`() {
+            #expect(NextOperations.next(0.0 as Float, direction: .toward(.value(-0.0))).sign == .minus)
+            #expect(NextOperations.next(-0.0 as Float, direction: .toward(.value(0.0))).sign == .plus)
+            #expect(NextOperations.next(Float.nan, direction: .toward(.value(1))).isNaN)
+        }
+
+        @Test
         func `a Float zero toward the other zero takes its sign`() {
             #expect(NextOperations.nextAfter(0.0 as Float, toward: -0.0).sign == .minus)
             #expect(NextOperations.nextAfter(-0.0 as Float, toward: 0.0).sign == .plus)
