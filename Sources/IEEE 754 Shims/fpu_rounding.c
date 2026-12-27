@@ -33,9 +33,8 @@ static IEEE754RoundingMode fe_round_to_ieee754(int fe_mode) {
     }
 }
 
-int ieee754_set_rounding_mode(IEEE754RoundingMode mode) {
-    int fe_mode = ieee754_to_fe_round(mode);
-    return fesetround(fe_mode);
+void ieee754_set_rounding_mode(IEEE754RoundingMode mode) {
+    fesetround(ieee754_to_fe_round(mode));
 }
 
 IEEE754RoundingMode ieee754_get_rounding_mode(void) {

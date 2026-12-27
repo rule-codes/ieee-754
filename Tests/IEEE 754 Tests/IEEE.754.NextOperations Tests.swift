@@ -271,3 +271,42 @@ extension `IEEE.754.NextOperations Tests`.Test {
         }
     }
 }
+
+extension `IEEE.754.NextOperations Tests` {
+    @Suite
+    struct TowardValue {
+        typealias NextOperations = IEEE.`754`.NextOperations
+
+        @Test
+        func `a Double steps toward a value and stays when it is there`() {
+            let one: Double = 1
+            #expect(NextOperations.next(one, direction: .toward(.value(2))) == one.nextUp)
+            #expect(NextOperations.next(one, direction: .toward(.value(-2))) == one.nextDown)
+            #expect(NextOperations.next(one, direction: .toward(.value(1))) == one)
+            #expect(NextOperations.next(one, direction: .toward(.value(.nan))).isNaN)
+        }
+
+        @Test
+        func `a Double zero toward the other zero takes its sign`() {
+            #expect(NextOperations.nextAfter(0.0 as Double, toward: -0.0).sign == .minus)
+            #expect(NextOperations.nextAfter(-0.0 as Double, toward: 0.0).sign == .plus)
+            #expect(NextOperations.nextAfter(-0.0 as Double, toward: -0.0).sign == .minus)
+        }
+
+        @Test
+        func `a Float steps toward a value and stays when it is there`() {
+            let one: Float = 1
+            #expect(NextOperations.next(one, direction: .toward(.value(2))) == one.nextUp)
+            #expect(NextOperations.next(one, direction: .toward(.value(-2))) == one.nextDown)
+            #expect(NextOperations.next(one, direction: .toward(.value(1))) == one)
+            #expect(NextOperations.next(one, direction: .toward(.value(.nan))).isNaN)
+        }
+
+        @Test
+        func `a Float zero toward the other zero takes its sign`() {
+            #expect(NextOperations.nextAfter(0.0 as Float, toward: -0.0).sign == .minus)
+            #expect(NextOperations.nextAfter(-0.0 as Float, toward: 0.0).sign == .plus)
+            #expect(NextOperations.nextAfter(-0.0 as Float, toward: -0.0).sign == .minus)
+        }
+    }
+}

@@ -20,7 +20,10 @@ extension IEEE.`754`.Exceptions {
         let result: Swift.Result<Result, Failure> = $state.withValue(ExceptionState()) {
             do throws(Failure) { return .success(try operation()) } catch { return .failure(error) }
         }
-        return try result.get()
+        switch result {
+        case .success(let value): return value
+        case .failure(let error): throw error
+        }
     }
 
     public static func withClearFlags<Result, Failure: Swift::Error>(
@@ -29,7 +32,10 @@ extension IEEE.`754`.Exceptions {
         let result: Swift.Result<Result, Failure> = await $state.withValue(ExceptionState()) {
             do throws(Failure) { return .success(try await operation()) } catch { return .failure(error) }
         }
-        return try result.get()
+        switch result {
+        case .success(let value): return value
+        case .failure(let error): throw error
+        }
     }
 }
 

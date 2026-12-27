@@ -67,10 +67,6 @@ let package = Package(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
                 ),
-                .target(
-                    name: "IEEE 754 Shims",
-                    condition: .when(platforms: [.macOS, .linux, .iOS, .tvOS, .watchOS])
-                ),
             ],
 
             swiftSettings: [

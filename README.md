@@ -85,7 +85,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `IEEE.754.Rounding.Direction.Sign` (enum)
 - `IEEE.754.Rounding.Direction.TieBreaking` (enum)
 - `IEEE.754.RoundingControl` (enum)
-- `IEEE.754.RoundingControl.Error` (enum)
 - `IEEE.754.RoundingControl.Mode` (enum)
 - `IEEE.754.Scaling` (enum)
 - `IEEE.754.SignOperations` (enum)

@@ -500,3 +500,91 @@ extension `IEEE.754.MinMax Tests`.Test {
         }
     }
 }
+
+extension `IEEE.754.MinMax Tests`.Test {
+    @Suite
+    struct Order {
+        typealias MinMax = IEEE.`754`.MinMax
+
+        static let byValue: [Double] = [-.infinity, -2, -1, -0.0, 0.0, 1, 2, .infinity]
+        static let byMagnitude: [Double] = [-0.0, 0.0, -1, 1, -2, 2, -.infinity, .infinity]
+
+        @Test
+        func `of two Double numbers the minimum stands lower in their order and the maximum higher`() {
+            let orders: [([Double], (MinMax.Operation.Mode) -> [MinMax.Operation])] = [
+                (Self.byValue.map { Double($0) }, { [.standard($0), .number($0)] }),
+                (Self.byMagnitude.map { Double($0) }, { [.magnitude($0, preferNumber: false), .magnitude($0, preferNumber: true)] }),
+            ]
+            for (order, operations) in orders {
+                for (i, x) in order.enumerated() {
+                    for (j, y) in order.enumerated() {
+                        for operation in operations(.minimum) {
+                            let result = MinMax.apply(x, y, operation: operation)
+                            #expect(result.bitPattern == order[min(i, j)].bitPattern, "\(operation) of \(x) and \(y)")
+                        }
+                        for operation in operations(.maximum) {
+                            let result = MinMax.apply(x, y, operation: operation)
+                            #expect(result.bitPattern == order[max(i, j)].bitPattern, "\(operation) of \(x) and \(y)")
+                        }
+                    }
+                }
+            }
+        }
+
+        @Test
+        func `a Double NaN is the result, or gives way to the number where a number is preferred`() {
+            let nan = Double.nan
+            for mode: MinMax.Operation.Mode in [.minimum, .maximum] {
+                for operation: MinMax.Operation in [.standard(mode), .magnitude(mode, preferNumber: false)] {
+                    #expect(MinMax.apply(nan, 1, operation: operation).isNaN)
+                    #expect(MinMax.apply(1, nan, operation: operation).isNaN)
+                    #expect(MinMax.apply(nan, nan, operation: operation).isNaN)
+                }
+                for operation: MinMax.Operation in [.number(mode), .magnitude(mode, preferNumber: true)] {
+                    #expect(MinMax.apply(nan, 1, operation: operation) == 1)
+                    #expect(MinMax.apply(1, nan, operation: operation) == 1)
+                    #expect(MinMax.apply(nan, nan, operation: operation).isNaN)
+                }
+            }
+        }
+
+        @Test
+        func `of two Float numbers the minimum stands lower in their order and the maximum higher`() {
+            let orders: [([Float], (MinMax.Operation.Mode) -> [MinMax.Operation])] = [
+                (Self.byValue.map { Float($0) }, { [.standard($0), .number($0)] }),
+                (Self.byMagnitude.map { Float($0) }, { [.magnitude($0, preferNumber: false), .magnitude($0, preferNumber: true)] }),
+            ]
+            for (order, operations) in orders {
+                for (i, x) in order.enumerated() {
+                    for (j, y) in order.enumerated() {
+                        for operation in operations(.minimum) {
+                            let result = MinMax.apply(x, y, operation: operation)
+                            #expect(result.bitPattern == order[min(i, j)].bitPattern, "\(operation) of \(x) and \(y)")
+                        }
+                        for operation in operations(.maximum) {
+                            let result = MinMax.apply(x, y, operation: operation)
+                            #expect(result.bitPattern == order[max(i, j)].bitPattern, "\(operation) of \(x) and \(y)")
+                        }
+                    }
+                }
+            }
+        }
+
+        @Test
+        func `a Float NaN is the result, or gives way to the number where a number is preferred`() {
+            let nan = Float.nan
+            for mode: MinMax.Operation.Mode in [.minimum, .maximum] {
+                for operation: MinMax.Operation in [.standard(mode), .magnitude(mode, preferNumber: false)] {
+                    #expect(MinMax.apply(nan, 1, operation: operation).isNaN)
+                    #expect(MinMax.apply(1, nan, operation: operation).isNaN)
+                    #expect(MinMax.apply(nan, nan, operation: operation).isNaN)
+                }
+                for operation: MinMax.Operation in [.number(mode), .magnitude(mode, preferNumber: true)] {
+                    #expect(MinMax.apply(nan, 1, operation: operation) == 1)
+                    #expect(MinMax.apply(1, nan, operation: operation) == 1)
+                    #expect(MinMax.apply(nan, nan, operation: operation).isNaN)
+                }
+            }
+        }
+    }
+}

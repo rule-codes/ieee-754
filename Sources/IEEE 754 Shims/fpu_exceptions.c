@@ -20,4 +20,8 @@ void ieee754_clear_fpu_exceptions(void) {
     feclearexcept(FE_ALL_EXCEPT);
 }
 
+void ieee754_raise_fpu_invalid(void) {
+    feraiseexcept(FE_INVALID);
+}
+
 #endif

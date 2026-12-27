@@ -4,19 +4,28 @@ extension [Double] {
 
     public init?<C: Swift::Collection>(bytes: C, endianness: Binary.Endianness = .little)
     where C.Element == UInt8 {
-        let elementSize = MemoryLayout<Element>.size
-        guard bytes.count % elementSize == 0 else { return nil }
+        let elementSize = 8
+        let count = bytes.count
+        guard count % elementSize == 0 else { return nil }
 
         var result: [Element] = []
-        result.reserveCapacity(bytes.count / elementSize)
+        result.reserveCapacity(count / elementSize)
 
-        let byteArray: [UInt8] = .init(bytes)
-        for i in stride(from: 0, to: byteArray.count, by: elementSize) {
-            let chunk: [UInt8] = .init(byteArray[i..<i + elementSize])
-            guard let element = Element(bytes: chunk, endianness: endianness) else {
-                return nil
+        var bitPattern: UInt64 = 0
+        var filled = 0
+        for byte in [UInt8](bytes) {
+            switch endianness {
+            case .little:
+                bitPattern = bitPattern >> 8 | UInt64(byte) << 56
+
+            case .big:
+                bitPattern = bitPattern << 8 | UInt64(byte)
             }
-            result.append(element)
+            filled &+= 1
+            if filled == elementSize {
+                result.append(Element(bitPattern: bitPattern))
+                filled = 0
+            }
         }
 
         self = result

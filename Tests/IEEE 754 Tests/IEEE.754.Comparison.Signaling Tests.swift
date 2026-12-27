@@ -62,5 +62,23 @@
                 }
             }
         }
+
+        @Test(.ownExceptions)
+        func `a NaN raises invalid in the floating point unit too, and ordered numbers do not`() {
+            for relation in Self.relations {
+                Float.exception.clear()
+                _ = relation.double(1, 2)
+                _ = relation.float(1, 2)
+                #expect(!Float.exception.test().invalid, "\(relation.testDescription)")
+
+                _ = relation.double(.nan, 1)
+                #expect(Float.exception.test().invalid, "\(relation.testDescription)")
+
+                Float.exception.clear()
+                _ = relation.float(1, .nan)
+                #expect(Float.exception.test().invalid, "\(relation.testDescription)")
+            }
+            Float.exception.clear()
+        }
     }
 #endif

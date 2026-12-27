@@ -15,7 +15,6 @@
 
             internal init(cValue: IEEE754RoundingMode) {
                 switch cValue {
-                case IEEE754_ROUND_TONEAREST: self = .toNearest
                 case IEEE754_ROUND_DOWNWARD: self = .downward
                 case IEEE754_ROUND_UPWARD: self = .upward
                 case IEEE754_ROUND_TOWARDZERO: self = .towardZero

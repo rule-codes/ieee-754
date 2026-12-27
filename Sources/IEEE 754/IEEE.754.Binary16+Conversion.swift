@@ -2,33 +2,61 @@ extension IEEE.`754`.Binary16 {
 
     @inlinable
     public static func float(bitPattern: UInt16) -> Float {
-        widened(bitPattern)
+        let sign = UInt32(bitPattern & signMask) << 16
+        let exponent = bitPattern & infinityPattern
+        let significand = UInt32(bitPattern & significandMask)
+
+        let magnitude =
+            switch exponent {
+            case 0: (Float(significand) * 0x1p-24).bitPattern
+            case infinityPattern: Float.infinity.bitPattern | significand << 13
+            default: (UInt32(exponent) << 13 | significand << 13) &+ 112 << 23
+            }
+        return Float(bitPattern: sign | magnitude)
     }
 
     @inlinable
     public static func double(bitPattern: UInt16) -> Double {
-        widened(bitPattern)
+        let sign = UInt64(bitPattern & signMask) << 48
+        let exponent = bitPattern & infinityPattern
+        let significand = UInt64(bitPattern & significandMask)
+
+        let magnitude =
+            switch exponent {
+            case 0: (Double(significand) * 0x1p-24).bitPattern
+            case infinityPattern: Double.infinity.bitPattern | significand << 42
+            default: (UInt64(exponent) << 42 | significand << 42) &+ 1008 << 52
+            }
+        return Double(bitPattern: sign | magnitude)
     }
 
     @inlinable
     public static func bitPattern(rounding value: Float) -> UInt16 {
-        narrowed(value)
+        let magnitude = UInt64(value.magnitude.bitPattern) << 29
+        let isFinite = value.isFinite
+        return narrowed(
+            magnitude: magnitude &+ (isFinite ? 896 : 1792) << 52,
+            sign: UInt16(truncatingIfNeeded: value.bitPattern >> 16) & signMask
+        )
     }
 
     @inlinable
     public static func bitPattern(rounding value: Double) -> UInt16 {
-        narrowed(value)
+        narrowed(
+            magnitude: value.magnitude.bitPattern,
+            sign: UInt16(truncatingIfNeeded: value.bitPattern >> 48) & signMask
+        )
     }
 
     @inlinable
     public static func bitPattern(exactly value: Float) -> UInt16? {
-        let bitPattern = narrowed(value)
+        let bitPattern = bitPattern(rounding: value)
         return float(bitPattern: bitPattern).bitPattern == value.bitPattern ? bitPattern : nil
     }
 
     @inlinable
     public static func bitPattern(exactly value: Double) -> UInt16? {
-        let bitPattern = narrowed(value)
+        let bitPattern = bitPattern(rounding: value)
         return double(bitPattern: bitPattern).bitPattern == value.bitPattern ? bitPattern : nil
     }
 }
@@ -48,60 +76,28 @@ extension IEEE.`754`.Binary16 {
     static let significandMask: UInt16 = 0x03FF
 
     @inlinable
-    static func widened<Value: BinaryFloatingPoint>(_ bitPattern: UInt16) -> Value
-    where Value.RawSignificand: FixedWidthInteger, Value.RawExponent == UInt {
-        let sign: FloatingPointSign = bitPattern & signMask == 0 ? .plus : .minus
-        let exponent = Int((bitPattern & infinityPattern) >> significandBits)
-        let significand = bitPattern & significandMask
-        let bias = Int(Value(1).exponentBitPattern)
-
-        if exponent == 0 {
-            guard significand != 0 else {
-                return Value(sign: sign, exponentBitPattern: 0, significandBitPattern: 0)
-            }
-            let leading = bitSize - 1 - significand.leadingZeroBitCount
-            let fraction = significand ^ (1 << leading)
-            return Value(
-                sign: sign,
-                exponentBitPattern: UInt(bias + emin - significandBits + leading),
-                significandBitPattern: Value.RawSignificand(fraction) << (Value.significandBitCount - leading)
-            )
-        }
-
-        return Value(
-            sign: sign,
-            exponentBitPattern: exponent == maxExponent
-                ? Value.infinity.exponentBitPattern
-                : UInt(bias - exponentBias + exponent),
-            significandBitPattern: Value.RawSignificand(significand) << (Value.significandBitCount - significandBits)
-        )
-    }
-
-    @inlinable
-    static func narrowed<Value: BinaryFloatingPoint>(_ value: Value) -> UInt16
-    where Value.RawSignificand: FixedWidthInteger, Value.RawExponent == UInt {
-        let sign: UInt16 = value.sign == .minus ? signMask : 0
-        let fraction = value.significandBitPattern
-        let excess = Value.significandBitCount - significandBits
-
-        if value.exponentBitPattern == Value.infinity.exponentBitPattern {
-            guard fraction != 0 else { return sign | infinityPattern }
-            let kept = UInt16(fraction >> excess)
+    static func narrowed(magnitude: UInt64, sign: UInt16) -> UInt16 {
+        if magnitude > Double.infinity.bitPattern {
+            let kept = UInt16(truncatingIfNeeded: magnitude >> 42) & significandMask
             return sign | infinityPattern | (kept == 0 ? quietBit : kept)
         }
 
-        let exponent = Int(value.exponentBitPattern) - Int(Value(1).exponentBitPattern) + exponentBias
-        guard exponent < maxExponent else { return sign | infinityPattern }
+        let exponent = magnitude >> 52
+        if exponent > 1008 {
+            let largest = min(magnitude, (0x1p16 as Double).bitPattern)
+            return sign | rounded(largest &- 1008 << 52, dropping: 42)
+        }
 
-        let dropped = excess + max(0, 1 - exponent)
-        guard dropped <= Value.significandBitCount + 1 else { return sign }
+        let fraction = magnitude & (1 << 52 &- 1)
+        return sign | rounded(fraction | 1 << 52, dropping: min(1051 &- exponent, 54))
+    }
 
-        let significand = fraction | (1 << Value.significandBitCount)
-        let kept = UInt16(significand >> dropped)
-        let half: Value.RawSignificand = 1 << (dropped - 1)
-        let remainder = significand & ((1 << dropped) - 1)
+    @inlinable
+    static func rounded(_ significand: UInt64, dropping count: UInt64) -> UInt16 {
+        let kept = UInt16(truncatingIfNeeded: significand >> count)
+        let half: UInt64 = 1 << (count &- 1)
+        let remainder = significand & (1 << count &- 1)
         let roundsUp = remainder > half || (remainder == half && kept & 1 == 1)
-        let base = UInt16(max(0, exponent - 1)) << significandBits
-        return sign | (base + kept + (roundsUp ? 1 : 0))
+        return kept &+ (roundsUp ? 1 : 0)
     }
 }

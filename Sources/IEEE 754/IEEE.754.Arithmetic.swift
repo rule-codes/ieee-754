@@ -48,7 +48,7 @@ extension IEEE.`754`.Arithmetic {
 
     @inlinable
     public static func absoluteValue<T: BinaryFloatingPoint>(_ value: T) -> T {
-        abs(value)
+        value.magnitude
     }
 
     @inlinable

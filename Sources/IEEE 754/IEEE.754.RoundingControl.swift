@@ -13,11 +13,8 @@
             return Mode(cValue: cMode)
         }
 
-        public static func set(_ mode: Mode) throws(Error) {
-            let result = ieee754_set_rounding_mode(mode.cValue)
-            if result != 0 {
-                throw Error.setFailed
-            }
+        public static func set(_ mode: Mode) {
+            ieee754_set_rounding_mode(mode.cValue)
         }
 
         public static func withMode<T, E: Swift::Error>(
@@ -25,12 +22,8 @@
             _ body: () throws(E) -> T
         ) throws(E) -> T {
             let originalMode = get()
-            let isSet = ieee754_set_rounding_mode(mode.cValue) == 0
-            precondition(isSet)
-            defer {
-                let isRestored = ieee754_set_rounding_mode(originalMode.cValue) == 0
-                precondition(isRestored)
-            }
+            set(mode)
+            defer { set(originalMode) }
             return try body()
         }
     }

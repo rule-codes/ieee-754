@@ -1,0 +1,86 @@
+[
+  {
+    "place": "Sources/IEEE 754/Float+Exception.swift test unseen",
+    "digest": "d35d51b6954e264c-14ddfae7c570f0cf",
+    "claim": "safe",
+    "reason": "ieee754_test_fpu_exceptions() takes no argument. Its body stands in Sources/IEEE 754 Shims/fpu_exceptions.c: it reads the thread's flags with fetestexcept(FE_ALL_EXCEPT) and returns a struct by value; it uses no pointer and no arithmetic.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/Float+Exception.swift clear unseen",
+    "digest": "bae08f64ea4e0ad9",
+    "claim": "safe",
+    "reason": "ieee754_clear_fpu_exceptions() takes no argument and returns nothing. Its body stands in Sources/IEEE 754 Shims/fpu_exceptions.c: the one call feclearexcept(FE_ALL_EXCEPT), which accepts that constant.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.Binary16.swift value unseen",
+    "digest": "58775aa1e288aede",
+    "claim": "safe",
+    "reason": "The line guard bytes.count == byteSize else { return nil } stands before it and byteSize is 2, so the buffer of the array holds exactly 2 bytes. The load reads 2 bytes from offset 0, needs no alignment, and every bit pattern is a UInt16.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.Binary32.swift value unseen",
+    "digest": "22f7428e6dd5e939",
+    "claim": "safe",
+    "reason": "The line guard bytes.count == byteSize else { return nil } stands before it and byteSize is 4, so the buffer of the array holds exactly 4 bytes. The load reads 4 bytes from offset 0, needs no alignment, and every bit pattern is a UInt32.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.Binary64.swift value unseen",
+    "digest": "236853e6dad91633",
+    "claim": "safe",
+    "reason": "The line guard bytes.count == byteSize else { return nil } stands before it and byteSize is 8, so the buffer of the array holds exactly 8 bytes. The load reads 8 bytes from offset 0, needs no alignment, and every bit pattern is a UInt64.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.Comparison.Signaling.swift raiseInvalid unseen",
+    "digest": "5164ce7e1ccff4f2-477ca51f701201ce",
+    "claim": "safe",
+    "reason": "ieee754_raise_fpu_invalid() takes no argument and returns nothing. Its body stands in Sources/IEEE 754 Shims/fpu_exceptions.c: the one call feraiseexcept(FE_INVALID), which raises a flag of the thread and, as nothing here enables floating point traps, no signal.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.Comparison.swift totalOrder unseen",
+    "digest": "8400776abd23f843",
+    "claim": "safe",
+    "reason": "isTotallyOrdered(belowOrEqualTo:) is defined for every pair of floating point values, zeros, infinities and NaNs included, and answers a Bool. The two parameters of totalOrder are handed over unchanged.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.Comparison.swift totalOrder unseen",
+    "digest": "021c30b59cc49db2",
+    "claim": "safe",
+    "reason": "isTotallyOrdered(belowOrEqualTo:) is defined for every pair of floating point values, zeros, infinities and NaNs included, and answers a Bool. The two parameters of totalOrder are handed over unchanged.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.Exceptions.swift withClearFlags unseen",
+    "digest": "b0a58b7b5e75d924",
+    "claim": "safe",
+    "reason": "withValue(_:operation:) binds the task local to the ExceptionState made in the call for the time of the closure, and takes every value and every closure. The closure gives its error back as a Result, so nothing is thrown through the binding.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.Exceptions.swift withClearFlags unseen",
+    "digest": "ae4fbfa3b64cf6d8",
+    "claim": "safe",
+    "reason": "withValue(_:operation:) binds the task local to the ExceptionState made in the call for the time of the closure, and takes every value and every closure. The closure gives its error back as a Result, so nothing is thrown through the binding.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.RoundingControl.swift get unseen",
+    "digest": "0c706d1a94ba8ca7",
+    "claim": "safe",
+    "reason": "ieee754_get_rounding_mode() takes no argument. Its body stands in Sources/IEEE 754 Shims/fpu_rounding.c: fegetround() and a switch with a default, so every answer gives one of the four modes, and Mode.init(cValue:) accepts any value.",
+    "writer": 9644
+  },
+  {
+    "place": "Sources/IEEE 754/IEEE.754.RoundingControl.swift set unseen",
+    "digest": "2234b6c7d054bde8",
+    "claim": "safe",
+    "reason": "The only values handed over are the four that Mode.cValue returns. Its body stands in Sources/IEEE 754 Shims/fpu_rounding.c: a switch turns them into the four FE_ constants, and C defines each of these only where fesetround supports it, so the call can neither fail nor crash.",
+    "writer": 9644
+  }
+]

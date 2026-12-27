@@ -19,7 +19,7 @@ extension IEEE.`754`.Binary32 {
 
     public static let exponentBias: Int = 127
 
-    public static let maxExponent: Int = (1 << exponentBits) - 1
+    public static let maxExponent: Int = 255
 
     public static let precision: Int = 24
 

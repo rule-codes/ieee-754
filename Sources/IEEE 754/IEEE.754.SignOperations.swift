@@ -12,7 +12,7 @@ extension IEEE.`754`.SignOperations {
 
     @inlinable
     public static func abs(_ value: Double) -> Double {
-        Swift::abs(value)
+        value.magnitude
     }
 
     @inlinable
@@ -30,7 +30,7 @@ extension IEEE.`754`.SignOperations {
 
     @inlinable
     public static func abs(_ value: Float) -> Float {
-        Swift::abs(value)
+        value.magnitude
     }
 
     @inlinable

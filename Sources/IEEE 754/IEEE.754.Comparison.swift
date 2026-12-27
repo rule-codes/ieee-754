@@ -42,7 +42,7 @@ extension IEEE.`754`.Comparison {
 
     @inlinable
     public static func totalOrderMag(_ lhs: Double, _ rhs: Double) -> Bool {
-        lhs.magnitude.isTotallyOrdered(belowOrEqualTo: rhs.magnitude)
+        totalOrder(lhs.magnitude, rhs.magnitude)
     }
 }
 
@@ -85,6 +85,6 @@ extension IEEE.`754`.Comparison {
 
     @inlinable
     public static func totalOrderMag(_ lhs: Float, _ rhs: Float) -> Bool {
-        lhs.magnitude.isTotallyOrdered(belowOrEqualTo: rhs.magnitude)
+        totalOrder(lhs.magnitude, rhs.magnitude)
     }
 }

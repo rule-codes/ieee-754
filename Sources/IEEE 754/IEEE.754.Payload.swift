@@ -29,24 +29,14 @@ extension IEEE.`754`.Payload {
 
     @inlinable
     public static func decode(_ value: Double) -> NaNType? {
-        guard value.isNaN else { return nil }
-
         guard let payload = extract(from: value) else { return nil }
-        guard !value.isSignalingNaN else {
-            return .signaling(payload: payload)
-        }
-        return .quiet(payload: payload)
+        return value.isSignalingNaN ? .signaling(payload: payload) : .quiet(payload: payload)
     }
 
     @inlinable
     public static func decode(_ value: Float) -> NaNType? {
-        guard value.isNaN else { return nil }
-
         guard let payload = extract(from: value) else { return nil }
-        guard !value.isSignalingNaN else {
-            return .signaling(payload: UInt64(payload))
-        }
-        return .quiet(payload: UInt64(payload))
+        return value.isSignalingNaN ? .signaling(payload: UInt64(payload)) : .quiet(payload: UInt64(payload))
     }
 }
 

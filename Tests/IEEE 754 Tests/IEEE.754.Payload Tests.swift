@@ -336,3 +336,20 @@ extension `IEEE.754.Payload Tests`.Test {
         }
     }
 }
+
+extension `IEEE.754.Payload Tests` {
+    @Suite
+    struct FloatKinds {
+        @Test(arguments: [.quiet(payload: 0), .quiet(payload: 0x3F_FFFF), .signaling(payload: 1), .signaling(payload: 0x3F_FFFF)] as [IEEE.`754`.Payload.NaNType])
+        func `a Float NaN is read back as the kind and payload it was made of`(type: IEEE.`754`.Payload.NaNType) {
+            let value: Float = IEEE.`754`.Payload.encode(type)
+            #expect(IEEE.`754`.Payload.decode(value) == type)
+        }
+
+        @Test
+        func `a Float number has no payload`() {
+            #expect(IEEE.`754`.Payload.decode(1 as Float) == nil)
+            #expect(IEEE.`754`.Payload.decode(Float.infinity) == nil)
+        }
+    }
+}

@@ -456,3 +456,20 @@ extension `IEEE.754.Conversions Tests`.Test {
         }
     }
 }
+
+extension `IEEE.754.Conversions Tests` {
+    @Suite
+    struct NoInteger {
+        typealias Conversions = IEEE.`754`.Conversions
+
+        @Test(arguments: [Double.nan, .infinity, -.infinity, 1e300])
+        func `a value without an integer converts to none`(value: Double) {
+            #expect(Conversions.doubleToInt(value) == nil)
+            #expect(Conversions.doubleToIntTruncating(value) == nil)
+            #expect(Conversions.doubleToUInt(value) == nil)
+            #expect(Conversions.floatToInt(Float(value)) == nil)
+            #expect(Conversions.floatToIntTruncating(Float(value)) == nil)
+            #expect(Conversions.floatToUInt(Float(value)) == nil)
+        }
+    }
+}

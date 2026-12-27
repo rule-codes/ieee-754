@@ -25,4 +25,34 @@ struct `IEEE.754.Exceptions.ExceptionState Tests` {
             #expect(IEEE.`754`.Exceptions.underflow)
         }
     }
+
+    struct Stop: Swift::Error {}
+
+    @Test
+    func `an error leaves a scope of clear flags as it was thrown`() async {
+        #expect(throws: Stop.self) {
+            try IEEE.`754`.Exceptions.withClearFlags { () throws(Stop) in throw Stop() }
+        }
+        await #expect(throws: Stop.self) {
+            try await IEEE.`754`.Exceptions.withClearFlags { () async throws(Stop) in
+                throw Stop()
+            }
+        }
+    }
+
+    @Test
+    func `a task added to a group in a scope raises into the flags of that scope`() async {
+        await IEEE.`754`.Exceptions.withClearFlags {
+            await withTaskGroup(of: Void.self) { group in
+                IEEE.`754`.Exceptions.withClearFlags {
+                    group.addTask {
+                        IEEE.`754`.Exceptions.raise(.overflow)
+                        #expect(IEEE.`754`.Exceptions.raised.flags == [.overflow])
+                    }
+                }
+                await group.waitForAll()
+            }
+            #expect(!IEEE.`754`.Exceptions.raised.any)
+        }
+    }
 }

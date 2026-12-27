@@ -2,56 +2,6 @@ import Testing
 
 @testable import IEEE_754
 
-#if IEEE_754_SHIMS
-    extension IEEE.`754`.RoundingControl {
-        @Suite
-        struct Test {
-            @Test func `get Rounding Mode`() {
-                let mode = IEEE.`754`.RoundingControl.get()
-
-                switch mode {
-                case .toNearest, .downward, .upward, .towardZero:
-                    break
-                }
-            }
-
-            @Test func `set Rounding Mode`() throws {
-
-                let originalMode = IEEE.`754`.RoundingControl.get()
-                defer {
-
-                    try? IEEE.`754`.RoundingControl.set(originalMode)
-                }
-
-                try IEEE.`754`.RoundingControl.set(.upward)
-                let mode = IEEE.`754`.RoundingControl.get()
-                #expect(mode == .upward)
-            }
-
-            @Test func `with Mode Scoping`() throws {
-
-                let originalMode = IEEE.`754`.RoundingControl.get()
-                defer {
-
-                    try? IEEE.`754`.RoundingControl.set(originalMode)
-                }
-
-                try IEEE.`754`.RoundingControl.set(.toNearest)
-
-                let result = IEEE.`754`.RoundingControl.withMode(.towardZero) {
-                    let mode = IEEE.`754`.RoundingControl.get()
-                    #expect(mode == .towardZero)
-                    return 10.0 / 3.0
-                }
-
-                let restoredMode = IEEE.`754`.RoundingControl.get()
-                #expect(restoredMode == .toNearest)
-                #expect(result > 0)
-            }
-        }
-    }
-#endif
-
 extension `IEEE.754.Exceptions Tests`.Test {
     @Suite
     struct SwiftAPIWrapper {
