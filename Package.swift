@@ -18,7 +18,7 @@ let package = Package(
         )
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ieee", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ieee-publications", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/binary",
             branch: "main"
@@ -42,7 +42,7 @@ let package = Package(
             name: "IEEE 754",
             dependencies: [
                 .product(name: "Product Macro", package: "product"),
-                .product(name: "IEEE", package: "ieee"),
+                .product(name: "IEEE", package: "ieee-publications"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "Decimal", package: "decimal"),
                 .target(
