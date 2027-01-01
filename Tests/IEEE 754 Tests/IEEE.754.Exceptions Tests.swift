@@ -6,7 +6,7 @@ import Testing
 enum `IEEE.754.Exceptions Tests` {}
 
 extension `IEEE.754.Exceptions Tests` {
-    @Suite(.serialized)
+    @Suite
     struct Test {
         @Test(.ownExceptions) func `Raise And Test Invalid`() {
             IEEE.`754`.Exceptions.clear()
@@ -140,7 +140,7 @@ extension `IEEE.754.Exceptions Tests` {
 }
 
 extension `IEEE.754.Exceptions Tests`.Test {
-    @Suite(.serialized)
+    @Suite
     struct Compatibility {
         @Test(.ownExceptions) func `Invalid Operation Property`() {
             IEEE.`754`.Exceptions.clear()
@@ -211,7 +211,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
 }
 
 extension `IEEE.754.Exceptions Tests`.Test {
-    @Suite(.serialized)
+    @Suite
     struct Idempotency {
         @Test(.ownExceptions) func `Raising Twice Has No Effect`() {
             IEEE.`754`.Exceptions.clear()
@@ -242,7 +242,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
 }
 
 extension `IEEE.754.Exceptions Tests`.Test {
-    @Suite(.serialized)
+    @Suite
     struct Independence {
         @Test(.ownExceptions) func `Flags Are Independent`() {
             IEEE.`754`.Exceptions.clear()
@@ -278,7 +278,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
 }
 
 extension `IEEE.754.Exceptions Tests`.Test {
-    @Suite(.serialized)
+    @Suite
     struct Thread {
         @Test(.ownExceptions) func `Initial State Is Clean`() {
             IEEE.`754`.Exceptions.clear()
