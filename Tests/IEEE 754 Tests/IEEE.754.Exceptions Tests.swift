@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import IEEE_754
@@ -292,7 +293,7 @@ extension `IEEE.754.Exceptions Tests`.Test {
             #expect(!IEEE.`754`.Exceptions.test(.invalid))
         }
 
-        @Test(.ownExceptions, .timeLimit(.minutes(1))) func `Raised Flag Is Visible Across Sibling Tasks Without An Explicit Scope`() async {
+        @Test(.ownExceptions, .hang) func `Raised Flag Is Visible Across Sibling Tasks Without An Explicit Scope`() async {
             IEEE.`754`.Exceptions.clear()
 
             await withTaskGroup(of: Void.self) { group in

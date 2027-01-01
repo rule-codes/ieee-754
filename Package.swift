@@ -67,6 +67,7 @@ let package = Package(
                     name: "Standard Library Extensions",
                     package: "standard-library-extensions"
                 ),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions"),
             ],
 
             swiftSettings: [
